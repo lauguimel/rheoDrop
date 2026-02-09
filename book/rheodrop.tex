@@ -1,0 +1,1515 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Vademecum RheoDrop — Format livre
+%  Template adapté de CPSC_542F_Notes
+%  PTE 2026 — UGA Grenoble
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	CONFIGURATION DU DOCUMENT
+%----------------------------------------------------------------------------------------
+
+\documentclass[11pt,fleqn]{book}
+
+\usepackage[top=3cm,bottom=3cm,left=3.2cm,right=3.2cm,headsep=10pt,a4paper]{geometry}
+
+\usepackage{xcolor}
+% Couleur principale (chapitres, sections, liens…)
+\definecolor{ocre}{HTML}{004B8D}          % bleuUGA
+\definecolor{bleuUGA}{HTML}{004B8D}
+\definecolor{bleuClair}{HTML}{E8F0FE}
+\definecolor{orangeJet}{HTML}{EE6F49}     % orange (cadres formule)
+\definecolor{orangeAccent}{HTML}{E8740C}
+\definecolor{vertOK}{HTML}{1B7F3B}
+\definecolor{rougeNOK}{HTML}{C0392B}
+\definecolor{grisLeger}{HTML}{F5F5F5}
+
+% Polices
+\usepackage{avant}              % Avantgarde pour les titres
+\usepackage{mathptmx}           % Times Roman + symboles math
+\usepackage{microtype}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsthm}
+
+% Bibliographie
+\usepackage[numbers,sort&compress]{natbib}
+
+% Unités SI
+\usepackage{siunitx}
+\sisetup{locale=FR, inter-unit-product=\ensuremath{\cdot}}
+
+% Boîtes colorées (tcolorbox)
+\usepackage{tcolorbox}
+\newtcolorbox{recette}[1][]{%
+  colback=bleuClair, colframe=bleuUGA,
+  fonttitle=\bfseries\sffamily, title={#1},
+  arc=2mm, boxrule=0.6pt, left=4pt, right=4pt, top=3pt, bottom=3pt}
+\newtcolorbox{attention}[1][]{%
+  colback=red!5, colframe=rougeNOK,
+  fonttitle=\bfseries\sffamily, title={#1},
+  arc=2mm, boxrule=0.6pt, left=4pt, right=4pt, top=3pt, bottom=3pt}
+\newtcolorbox{astuce}[1][]{%
+  colback=green!5, colframe=vertOK,
+  fonttitle=\bfseries\sffamily, title={#1},
+  arc=2mm, boxrule=0.6pt, left=4pt, right=4pt, top=3pt, bottom=3pt}
+\newtcolorbox{formule}[1][]{%
+  colback=orangeJet!8, colframe=orangeJet,
+  fonttitle=\bfseries\sffamily, title={#1},
+  arc=1.5mm, boxrule=0.6pt, left=4pt, right=4pt, top=3pt, bottom=3pt}
+
+% Tableaux
+\usepackage{array}
+\usepackage{multirow}
+
+% Graphiques
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Espacement inter-paragraphes
+\usepackage{parskip}
+
+% Structure (template adapté)
+\input{structure_rheodrop}
+
+%----------------------------------------------------------------------------------------
+%	COMMANDES PERSONNALISÉES
+%----------------------------------------------------------------------------------------
+
+\newcommand{\Oh}{\mathrm{Oh}}
+\newcommand{\We}{\mathrm{We}}
+\newcommand{\Rey}{\mathrm{Re}}
+\newcommand{\Ca}{\mathrm{Ca}}
+\newcommand{\Wi}{\mathrm{Wi}}
+\newcommand{\De}{\mathrm{De}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Z}{\mathrm{Z}}
+
+% ============================================================
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+%	PAGE DE TITRE
+%----------------------------------------------------------------------------------------
+
+\begingroup
+\thispagestyle{empty}
+\AddToShipoutPicture*{\put(0,0){%
+  \begin{tikzpicture}[remember picture, overlay]
+    % Image étendue (dégradé prolongé) couvrant toute la page
+    \node[inner sep=0pt] at (current page.center) {%
+      \includegraphics[width=\paperwidth, height=\paperheight]{Figures/background_extended}%
+    };
+    % Bandeau bleu semi-transparent sous le titre
+    \fill[bleuUGA, fill opacity=0.15]
+      ([yshift=-7cm]current page.north west) rectangle
+      ([yshift=-16.5cm]current page.north east);
+  \end{tikzpicture}%
+}}
+\centering
+\vspace*{5cm}
+\par\normalfont\fontsize{35}{35}\sffamily\selectfont
+\textbf{RheoDrop}\\[6pt]
+{\LARGE Instabilité de Rayleigh--Plateau \& Jet Continu Forcé}\par
+\vspace*{1cm}
+{\Huge Guide opérationnel}\par
+\endgroup
+
+%----------------------------------------------------------------------------------------
+%	PAGE DE COPYRIGHT
+%----------------------------------------------------------------------------------------
+
+\newpage
+~\vfill
+\thispagestyle{empty}
+\noindent \textsc{Laboratoire Rhéologie et Procédés}\\
+% \noindent \textit{Février 2026}
+
+%----------------------------------------------------------------------------------------
+%	TABLE DES MATIÈRES
+%----------------------------------------------------------------------------------------
+
+\pagestyle{empty}
+\tableofcontents
+\pagestyle{fancy}
+
+%----------------------------------------------------------------------------------------
+%	NOMENCLATURE
+%----------------------------------------------------------------------------------------
+
+\chapter*{Nomenclature}
+\addcontentsline{toc}{chapter}{Nomenclature}
+
+% ---- GÉOMÉTRIE DU JET ET DE LA BUSE ----
+\subsection*{Géométrie du jet et de la buse}
+
+\begin{tabular}{>{\raggedright}p{2cm} p{7.8cm} l}
+\toprule
+\textbf{Symbole} & \textbf{Description} & \textbf{Unité SI} \\
+\midrule
+$R$ & Rayon du jet (non perturbé) & \si{m} \\
+$d = 2R$ & Diamètre du jet & \si{m} \\
+$D$ & Diamètre de goutte & \si{m} \\
+$D_1$, $D_2$ & Diamètres d'entrée / de sortie de la buse & \si{m} \\
+$L$ & Longueur du capillaire de la buse & \si{m} \\
+$L_b$ & Longueur de brisure (buse $\to$ breakup) & \si{m} \\
+$V$ & Volume d'une goutte & \si{m^3} \\
+\bottomrule
+\end{tabular}
+
+% ---- INSTABILITÉ ET PERTURBATION ----
+\subsection*{Instabilité et perturbation}
+
+\begin{tabular}{>{\raggedright}p{2cm} p{7.8cm} l}
+\toprule
+\textbf{Symbole} & \textbf{Description} & \textbf{Unité SI} \\
+\midrule
+$\lambda$ & Longueur d'onde de la perturbation\textsuperscript{$\ddagger$} & \si{m} \\
+$k = 2\pi/\lambda$ & Nombre d'onde & \si{m^{-1}} \\
+$x = kR$ & Nombre d'onde réduit & --- \\
+$a(t)$ & Amplitude de la perturbation au temps $t$ & \si{m} \\
+$\delta_0$ & Amplitude initiale de la perturbation & \si{m} \\
+$R_{\min}(t)$ & Rayon minimal du filament (amincissement) & \si{m} \\
+$\omega$ & Taux de croissance (Rayleigh, non visqueux)\textsuperscript{$*$} & \si{s^{-1}} \\
+$\gamma$ & Taux de croissance (Weber, visqueux)\textsuperscript{$\dagger$} & \si{s^{-1}} \\
+$\tau_c$ & Temps capillaire $\sqrt{\rho R^3/\sigma}$ & \si{s} \\
+\bottomrule
+\end{tabular}
+
+% ---- HYDRAULIQUE ET ÉCOULEMENT ----
+\subsection*{Hydraulique et écoulement}
+
+\begin{tabular}{>{\raggedright}p{2cm} p{7.8cm} l}
+\toprule
+\textbf{Symbole} & \textbf{Description} & \textbf{Unité SI} \\
+\midrule
+$U$, $U_1$, $U_2$ & Vitesse du jet, vitesses entrée / sortie de buse & \si{m/s} \\
+$Q$ & Débit volumique & \si{m^3/s} \\
+$P$, $\Delta p$ & Pression, surpression amont (gauge) & \si{Pa} \\
+$f$ & Fréquence de forçage (piézoélectrique) & \si{Hz} \\
+$K_{RB}$ & Coefficient de perte de charge singulière (contraction) & --- \\
+\bottomrule
+\end{tabular}
+
+% ---- PROPRIÉTÉS DU FLUIDE ----
+\subsection*{Propriétés du fluide}
+
+\begin{tabular}{>{\raggedright}p{2cm} p{7.8cm} l}
+\toprule
+\textbf{Symbole} & \textbf{Description} & \textbf{Unité SI} \\
+\midrule
+$\rho$ & Masse volumique & \si{kg/m^3} \\
+$\sigma$ & Tension de surface & \si{N/m} \\
+$\eta$ & Viscosité dynamique (cisaillement) & \si{Pa.s} \\
+$\nu = \eta/\rho$ & Viscosité cinématique & \si{m^2/s} \\
+$\eta_E$ & Viscosité extensionnelle & \si{Pa.s} \\
+$T$ & Température & \si{K} \\
+\bottomrule
+\end{tabular}
+
+% ---- RHÉOLOGIE ----
+\subsection*{Rhéologie}
+
+\begin{tabular}{>{\raggedright}p{2cm} p{7.8cm} l}
+\toprule
+\textbf{Symbole} & \textbf{Description} & \textbf{Unité SI} \\
+\midrule
+$\dot\gamma$ & Taux de cisaillement\textsuperscript{$\dagger$} & \si{s^{-1}} \\
+$\eta_0$, $\eta_\infty$ & Viscosité à cisaillement nul / infini (Carreau) & \si{Pa.s} \\
+$n$ & Indice de loi puissance (Carreau) & --- \\
+$\lambda_C$ & Temps caractéristique de Carreau\textsuperscript{$\ddagger$} & \si{s} \\
+$\lambda_{\text{relax}}$ & Temps de relaxation du polymère\textsuperscript{$\ddagger$} & \si{s} \\
+$G'$, $G''$ & Modules de conservation / de perte (oscillation) & \si{Pa} \\
+\bottomrule
+\end{tabular}
+
+% ---- NOMBRES ADIMENSIONNELS ----
+\subsection*{Nombres adimensionnels}
+
+\begin{tabular}{>{\raggedright}p{2cm} p{4.5cm} p{4.5cm}}
+\toprule
+\textbf{Symbole} & \textbf{Définition} & \textbf{Interprétation} \\
+\midrule
+$\Rey$ & $\rho U d / \eta$ & Inertie / viscosité \\
+$\We$ & $\rho U^2 d / \sigma$ & Inertie / capillarité \\
+$\Ca$ & $\eta U / \sigma$ & Viscosité / capillarité \\
+$\Oh$ & $\eta / \sqrt{\rho \sigma R}$ & Dissipation visqueuse \\
+$\Z$ & $1/\Oh$ & Jetabilité \\
+\midrule
+$\Wi$ & $\lambda_{\text{relax}} \dot\gamma$ & Élasticité / écoulement \\
+$\De$ & $\lambda_{\text{relax}} / t_{\text{proc}}$ & Relaxation / procédé \\
+$\Tr$ & $\eta_E / \eta$ & Extension / cisaillement \\
+\bottomrule
+\end{tabular}
+
+\bigskip
+{\small
+\noindent\textsuperscript{$\dagger$}\,$\gamma$ (taux de croissance) et $\dot\gamma$ (taux de cisaillement) partagent le même symbole de base. Le contexte (instabilité \emph{vs.}\ rhéologie) lève l'ambiguïté.
+
+\smallskip
+\noindent\textsuperscript{$\ddagger$}\,$\lambda$ désigne une longueur d'onde [\si{m}] dans les chapitres 2 et 4, et un temps caractéristique [\si{s}] lorsqu'il est indicé ($\lambda_{\text{relax}}$, $\lambda_C$).
+
+\smallskip
+\noindent\textsuperscript{$*$}\,$\omega$ est le taux de croissance dans la relation de Rayleigh (chap.~2) et la pulsation angulaire en rhéologie oscillatoire (chap.~5).
+}
+
+\chapter{Introduction}
+
+\subsection*{Le jet continu et l'instabilité de Rayleigh--Plateau}
+
+Le dispositif utilisé dans ce projet est une tête d'impression à \textbf{jet continu} (\emph{Continuous Inkjet}, CIJ) de type Markem-Imaje. Un liquide est poussé sous pression à travers une buse micrométrique ($\varnothing \sim \SI{50}{\micro m}$), formant un jet cylindrique continu. Ce jet est \emph{intrinsèquement instable}~: les ondulations \textbf{suffisamment longues} de sa surface croissent sous l'effet de la tension de surface jusqu'à fragmenter le jet en gouttes, tandis que les ondulations \textbf{très fines} sont amorties (critère détaillé au chapitre~2). C'est l'\textbf{instabilité de Rayleigh--Plateau}. Un actionneur piézoélectrique force cette instabilité à une fréquence contrôlée ($\sim\!\SI{60}{kHz}$) afin de produire un train de gouttes régulier et calibré.
+
+\smallskip
+\noindent\emph{Remarque~:} contrairement au \emph{Drop-on-Demand} (DoD), où chaque goutte est éjectée individuellement à la demande, le CIJ fonctionne en régime permanent --- le jet coule en continu et c'est la brisure contrôlée qui crée les gouttes.
+
+\subsection*{Le projet RheoDrop}
+
+En travaillant avec des fluides aux propriétés proches, nous avons observé que de {légères variations rhéologiques} (viscosité, tension de surface, densité, éventuellement élasticité) modifient de façon notable la morphologie du jet~: longueur de brisure, taille des gouttes, présence de satellites. Le système CIJ est en fait {très sensible} aux propriétés du fluide --- il existe un lien fort entre la \emph{morphologie} du jet et la \emph{rhéologie} du fluide éjecté.
+
+Le problème, c'est que ce lien n'est pas calculable simplement. Les phénomènes mis en jeu sont \textbf{hautement non linéaires}~: compétition entre inertie, viscosité et capillarité, couplages non triviaux, et, dans le cas de fluides non newtoniens, effets d'élasticité et de rhéofluidification qui complexifient encore la dynamique. Les approches analytiques (Rayleigh, Weber) ne couvrent que des cas idéalisés.
+
+D'où l'idée fondatrice du projet RheoDrop~: utiliser l'\textbf{intelligence artificielle} pour remonter des images du jet aux propriétés du fluide.
+
+\begin{enumerate}
+  \item \textbf{Preuve de concept numérique} \cite{maitrejean2022,maitrejean2022data}~: à partir de simulations numérique, un réseau de neurones prédit la viscosité de fluides newtoniens depuis des descripteurs morphologiques (taille, surface, volume, etc) de la première goutte ($<1\,\%$ d'erreur).
+  \item \textbf{Validation expérimentale} \cite{maitrejean2025,maitrejean2024data}~: \textbf{identification} de 3 propriétés ($\eta$, $\sigma$, $\rho$) sur 10 fluides newtoniens réels, par un réseau multi-entrées CNN\,+\,Dense ($<1{,}5\,\%$ d'erreur, 98{,}5\,\% de classification correcte).
+  \item \textbf{En cours} Extension non-newtonienne et passage de l'\emph{identification} (reconnaître un fluide parmi un panel connu) à la \textbf{mesure} (prédire des propriétés continues pour un fluide jamais vu). La dernière approche est beaucoup plus difficile car le modèle IA doit apprendre la \emph{physique intrinsèque} du jet, ce qui demande davantage de données et une architecture adaptée, un \textbf{Conditional $\boldsymbol{\beta}$-VAE}, dont l'espace latent ne capture que les propriétés du fluide, les conditions opératoires étant fournies en conditionnement.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[%
+  node distance=0.6cm and 0.15cm,
+  every node/.style={font=\small},
+  block/.style={rectangle, rounded corners=3pt, draw=ocre, fill=bleuClair,
+                minimum height=0.8cm, text centered, inner sep=4pt},
+  arrow/.style={-{Stealth[length=5pt]}, thick, ocre}
+]
+  \node[block] (fluid)   {Fluide};
+  \node[block, right=of fluid] (jet)    {Jet};
+  \node[block, right=of jet]    (cam)    {Caméra};
+  \node[block, right=of cam]    (seg)    {Traitement d'image};
+  \node[block, right=of seg, fill=orangeJet!15, draw=orangeJet] (vae)    {IA};
+  \node[block, right=of vae, fill=orangeJet!15, draw=orangeJet] (props)  {$\eta,\sigma,\rho\ldots$};
+  \draw[arrow] (fluid)  -- (jet);
+  \draw[arrow] (jet)    -- (cam);
+  \draw[arrow] (cam)    -- (seg);
+  \draw[arrow] (seg)    -- (vae);
+  \draw[arrow] (vae)    -- (props);
+\end{tikzpicture}
+\end{center}
+
+\noindent C'est l'étape~3 qui motive le présent projet~: alimenter le modèle IA  avec un dataset expérimental riche et diversifié, incluant des fluides non newtoniens. Les aspects pratiques liés à la génération du dataset sont détaillés dans le chapitre~\ref{chap:protocoles}.
+
+\subsection*{Ce que couvre ce document}
+
+Ce guide fournit les bases physiques et les protocoles nécessaires à l'exploitation du banc RheoDrop~: instabilité de Rayleigh--Plateau, hydraulique de la buse, nombres adimensionnels, régimes de brisure et satellites, rhéologie non newtonienne, et protocoles d'acquisition.
+
+\begin{attention}[Plage de viscosité du dispositif]
+Le banc RheoDrop est conçu pour éjecter des \textbf{encres industrielles} dont la viscosité est typiquement comprise entre \SI{1}{mPa.s} et \SI{10}{mPa.s}. La limite haute n'est \textbf{pas} une valeur universelle~: elle dépend de la géométrie de buse, de la température, et du comportement rhéologique. Avec une capacité en pression typiquement jusqu'à \textbf{\SI{7}{bar}}, il est souvent possible de travailler au-delà de \SI{10}{mPa.s} (par exemple autour de \SI{20}{mPa.s} dans certains cas), mais cela doit être validé par le calcul hydraulique (chapitre~\ref{chap:bernoulli}) et par l'observation de la formation du jet.
+
+L'éjection de fluides très visqueux ($\eta \gtrsim \SI{100}{mPa.s}$) nécessiterait en général un dispositif différent (buses plus larges, pressions plus élevées).
+\end{attention}
+
+\subsubsection*{Génération des données l'étape 3}
+\label{sec:dataset_philo}
+
+Le modèle IA reçoit en entrée le profil du jet \textbf{et} les conditions opératoires (amplitude, fréquence, pression, diamètre de buse\ldots). Il est ainsi contraint à ne capturer que ce qui \emph{ne peut pas} être expliqué par les conditions opératoires, c'est-à-dire les \textbf{propriétés intrinsèques} du fluide. La \emph{reproductibilité parfaite} entre sessions n'est donc pas un objectif~; en revanche, la \emph{stabilité} intra-série et la \emph{diversité} des conditions balayées sont essentielles.
+
+Les aspects pratiques (axes de diversité, informations à enregistrer, format d'images) sont détaillés dans le chapitre~\ref{chap:protocoles}.
+
+
+\section*{Aide-mémoire avant chaque séance}
+
+Un jet cylindrique de liquide est \textbf{intrinsèquement instable}~: seules les ondulations \textbf{suffisamment longues} croissent sous l'effet de la tension de surface jusqu'à fragmenter le jet en gouttes (instabilité de Rayleigh--Plateau). Les ondulations \textbf{très fines} sont au contraire amorties (voir le critère d'instabilité au chapitre~2). Ce guide opérationnel détaille la physique sous-jacente ; voici quelques réflexes à adopter avant chaque séance.
+
+\subsection*{Questions à se poser avant chaque essai}
+
+\begin{enumerate}
+  \item Suis-je en \textbf{dripping} (goutte-à-goutte) ou en \textbf{jetting} (jet continu) ?
+  \item Suis-je à la \textbf{résonance} du piézo, \textbf{hors résonance} (amplitude suffisante), ou trop loin (jet instable / pas de breakup contrôlé) ?
+  \item Le jet est-il \textbf{stable} ? Attendre $\sim\!30$\,s après chaque changement de paramètre avant de juger.
+  \item Les photos stroboscopées sont-elles \textbf{nettes} ? Un flou peut provenir d'un problème de mise au point optique \emph{ou} d'un temps d'ouverture du flash trop long.
+\end{enumerate}
+
+\subsection*{Checklist séance}
+
+\begin{astuce}[Avant de lancer l'acquisition]
+\begin{enumerate}
+  \item Noter la \textbf{température} du fluide.
+  \item \textbf{Purger} les bulles du circuit.
+  \item Stabiliser pression / débit ($\sim\!30$\,s).
+  \item Régler \textbf{fréquence} et \textbf{amplitude} du piézo.
+  \item Acquérir une \textbf{série de photos stroboscopées} (balayage de déphasage).
+  \item Remplir le \textbf{log} (fluide, $T$, $P$/$Q$, $f$, amplitude, observations).
+\end{enumerate}
+\end{astuce}
+
+
+%========================================================================================
+%
+%   CHAPITRE 2 — INSTABILITÉ DE RAYLEIGH–PLATEAU
+%
+%========================================================================================
+
+\chapter{Instabilité de Rayleigh--Plateau}
+
+\section{Condition d'instabilité}
+
+On considère un jet de rayon $R$ perturbé par une ondulation sinusoïdale de longueur d'onde $\lambda$ (nombre d'onde $k = 2\pi/\lambda$).
+
+\begin{formule}[Critère d'instabilité]
+La perturbation \textbf{croît} si et seulement si :
+\[
+  \boxed{\lambda \geq 2\pi R
+  \qquad\Longleftrightarrow\qquad
+  kR < 1}
+\]
+\end{formule}
+
+\textbf{Physiquement :} seules les perturbations de longueur d'onde suffisamment grande réduisent la surface totale du jet, ce qui est énergétiquement favorable. Les ondulations courtes ($kR > 1$) \emph{augmentent} la surface et sont donc amorties~\cite{rayleigh1878,plateau1873}.
+
+\begin{attention}[Conséquence pratique]
+Si la fréquence imposée est trop élevée, la longueur d'onde résultante peut être \emph{stable} ($\lambda < 2\pi R$). Le jet ne casse pas de manière contrôlée.
+\end{attention}
+
+
+\section{Relation de dispersion --- cas non visqueux}
+
+La relation de dispersion de Rayleigh (cas non visqueux) donne le taux de croissance :
+
+\begin{formule}[Relation de dispersion (Rayleigh, non visqueux)]
+\[
+  \omega^2 = \frac{\sigma}{\rho R^3}\;(kR)\;
+  \frac{I_1(kR)}{I_0(kR)}\;\bigl(1 - k^2R^2\bigr)
+\]
+où $I_0, I_1$ sont les fonctions de Bessel modifiées de première espèce.
+\end{formule}
+
+Le maximum de $\omega$ est atteint pour :
+\[
+  \boxed{kR \approx 0{,}697
+  \qquad\Longrightarrow\qquad
+  \lambda_p \approx 9{,}01\;R}
+\]
+
+En pratique, pour un jet visqueux, cette longueur d'onde optimale se décale vers les grandes longueurs d'onde. La formule analytique générale est donnée en section~\ref{sec:xmax_oh}.
+
+
+\section{Relation de dispersion --- cas visqueux (Weber)}
+\label{sec:weber}
+
+Pour un jet visqueux, le modèle 1D de Weber~\cite{eggers2025} introduit la dissipation visqueuse via la viscosité extensionnelle de Trouton ($3\eta$ pour un fluide newtonien). Le taux de croissance $\gamma$ obéit à l'équation quadratique :
+\[
+  \gamma^2 + 3\nu k^2 \,\gamma = \frac{\sigma}{2\rho R^3}\,(kR)^2\bigl(1 - k^2R^2\bigr)
+\]
+dont la solution physique (racine positive) est :
+
+\begin{formule}[Relation de dispersion (Weber, visqueux)]
+\[
+  \boxed{
+  \gamma\,\tau_c = -\frac{3}{2}\,\Oh\,x^2
+    + \sqrt{\frac{9}{4}\,\Oh^2\,x^4 + \frac{1}{2}\,x^2\bigl(1 - x^2\bigr)}
+  }
+\]
+\end{formule}
+
+\noindent avec les notations adimensionnelles :
+\begin{itemize}
+  \item $x = kR$ : nombre d'onde réduit,
+  \item $\tau_c = \sqrt{\rho R^3/\sigma}$ : temps capillaire,
+  \item $\Oh = \eta / \sqrt{\rho\,\sigma\,R}$ : nombre d'Ohnesorge (basé sur le rayon).
+\end{itemize}
+
+\begin{remark}
+Le nombre d'Ohnesorge peut être défini avec le rayon $R$ ou le diamètre $d = 2R$ selon les auteurs. Ici, pour la relation de dispersion de Weber, on utilise $\Oh = \eta/\sqrt{\rho\sigma R}$. La définition avec le diamètre (utilisée dans les cartes de jetabilité, chapitre~\ref{chap:adim}) donne $\Oh_d = \eta/\sqrt{\rho\sigma d} = \Oh/\sqrt{2}$.
+\end{remark}
+
+\subsection{Signification physique du taux de croissance}
+
+Le taux de croissance $\gamma$ mesure \textbf{la vitesse à laquelle une petite perturbation sinusoïdale du rayon du jet est amplifiée dans le temps}. Si le rayon du jet s'écrit $R + \eta_0\,e^{\gamma t}\cos(kz)$, alors :
+\begin{itemize}
+  \item $\gamma > 0$ : la perturbation croît exponentiellement $\Rightarrow$ le jet est \textbf{instable} à ce nombre d'onde ;
+  \item $1/\gamma$ est le \textbf{temps caractéristique} de doublement de l'amplitude ($\times\,e$ en un temps $1/\gamma$) ;
+  \item le temps de brisure est $t_b \approx \gamma^{-1}\ln(R/\eta_0)$ : c'est le temps pour que $\eta$ atteigne $R$ (pincement) ;
+  \item le mode avec le \textbf{plus grand} $\gamma$ domine car il croît le plus vite.
+\end{itemize}
+
+Physiquement, $\gamma$ résulte de la compétition entre :
+\begin{itemize}
+  \item la \textbf{tension de surface}, qui génère un gradient de pression de Laplace entre les \og\,cols\,\fg{} ($\kappa$ élevée) et les \og\,ventres\,\fg{} ($\kappa$ faible), poussant le fluide vers les renflements $\Rightarrow$ effet déstabilisant ;
+  \item la \textbf{dissipation visqueuse}, qui freine l'écoulement interne et ralentit la croissance $\Rightarrow$ effet stabilisant.
+\end{itemize}
+
+\subsection{Effet de la viscosité sur le taux de croissance}
+
+Lorsque $\Oh$ augmente :
+\begin{itemize}
+  \item Le maximum de $\gamma\tau_c$ diminue : la croissance est \textbf{ralentie}.
+  \item Le nombre d'onde optimal $x_{\max}$ se décale vers les petites valeurs (grandes longueurs d'onde).
+  \item Pour $\Oh \gg 1$ (fluide très visqueux), la croissance est fortement amortie mais l'instabilité \textbf{persiste} pour $x < 1$.
+\end{itemize}
+
+% --- Figure : courbes de dispersion ---
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.80\textwidth, height=6.5cm,
+  xlabel={$x = kR$}, ylabel={$\gamma\,\tau_c$},
+  xmin=0, xmax=1.05, ymin=-0.05, ymax=0.38,
+  axis lines=middle,
+  xlabel style={at={(axis description cs:1,0.05)}, anchor=north east, font=\sffamily\small},
+  ylabel style={at={(axis description cs:-0.03,1)}, anchor=south east, font=\sffamily\small},
+  xtick={0, 0.2, 0.4, 0.6, 0.8, 1.0},
+  ytick={0, 0.1, 0.2, 0.3},
+  tick label style={font=\small},
+  legend cell align=left,
+  legend style={at={(0.28,0.98)}, anchor=north east, font=\sffamily\scriptsize,
+                draw=black!30, fill=white, fill opacity=0.9,
+                nodes={align=left}},
+  clip=false
+]
+  % Oh = 0 (sans viscosité)
+  \addplot[bleuUGA, very thick, smooth, domain=0.0:1, samples=80]
+    {sqrt(max(0, 0.5*x^2*(1-x^2)))};
+  \addlegendentry{$\Oh = 0$ ($\eta =0$)}
+
+  % Oh = 0.5
+  \addplot[orangeAccent, thick, smooth, domain=0.0:1, samples=80]
+    {max(0, sqrt(max(0, 0.5*x^2*(1-x^2) + 9/4*0.25*x^4)) - 1.5*0.5*x^2)};
+  \addlegendentry{$\Oh = 0{,}5$}
+
+  % Oh = 1
+  \addplot[vertOK, thick, smooth, domain=0.0:1, samples=80]
+    {max(0, sqrt(max(0, 0.5*x^2*(1-x^2) + 9/4*1*x^4)) - 1.5*1*x^2)};
+  \addlegendentry{$\Oh = 1$}
+
+  % Oh = 2
+  \addplot[rougeNOK, thick, dashed, smooth, domain=0.0:1, samples=80]
+    {max(0, sqrt(max(0, 0.5*x^2*(1-x^2) + 9/4*4*x^4)) - 1.5*2*x^2)};
+  \addlegendentry{$\Oh = 2$}
+
+  % Zone stable
+  \addplot[fill=red!8, draw=none, domain=1:1.05] {0.38} \closedcycle;
+  \node[font=\sffamily\scriptsize, rougeNOK] at (axis cs:1.025,0.2) {\rotatebox{90}{Stable}};
+
+\end{axis}
+\end{tikzpicture}
+\caption{Taux de croissance adimensionnel $\gamma\tau_c$ en fonction du nombre d'onde réduit $x = kR$ pour différentes valeurs de $\Oh$. La viscosité réduit l'amplitude du maximum et décale le mode le plus instable vers les petits $x$ (grandes longueurs d'onde). Pour $x \geq 1$ la perturbation est toujours stable.}
+\label{fig:dispersion_weber}
+\end{figure}
+
+
+\subsection{Mode le plus instable : formule analytique}
+\label{sec:xmax_oh}
+
+En annulant $\mathrm{d}(\gamma\tau_c)/\mathrm{d}x$, on obtient une équation quadratique en $x^2$ dont la solution physique s'écrit sous forme fermée :
+
+\begin{formule}[Mode le plus instable --- modèle de Weber 1D]
+\[
+  \boxed{x_{\max} = \frac{1}{\sqrt{\,2 + 3\sqrt{2}\;\Oh\,}}}
+  \qquad\Longrightarrow\qquad
+  \lambda_{\max} = 2\pi R\,\sqrt{\,2 + 3\sqrt{2}\;\Oh\,}
+\]
+\end{formule}
+
+\noindent Vérifications :
+\begin{itemize}
+  \item $\Oh = 0$ (non visqueux) : $x_{\max} = 1/\sqrt{2} \approx 0{,}707$, soit $\lambda_{\max} \approx 8{,}89\,R$ (le modèle 1D donne 8,89 au lieu de 9,01 dans l'analyse exacte de Rayleigh avec les fonctions de Bessel) ;
+  \item $\Oh \to \infty$ : $x_{\max} \to 0$ (le mode le plus amplifié se décale vers les grandes longueurs d'onde).
+\end{itemize}
+
+\noindent La \textbf{fréquence optimale généralisée} pour un jet de vitesse $U$ est donc :
+\begin{formule}[Fréquence optimale (cas général)]
+\[
+  \boxed{f_{\text{opt}} = \frac{U}{2\pi R\,\sqrt{\,2 + 3\sqrt{2}\;\Oh\,}}}
+\]
+Pour un fluide peu visqueux ($\Oh \ll 1$), on retrouve $f_{\text{opt}} \approx U/(9\,R)$.
+\end{formule}
+
+\noindent\textit{Exemples :}
+\begin{center}
+\begin{tabular}{llll}
+  \toprule
+  $\Oh$ & $x_{\max}$ & $\lambda_{\max}/R$ & \text{Commentaire} \\
+  \midrule
+  0     & 0{,}707 & 8{,}89  & Eau pure \\
+  0{,}1 & 0{,}652 & 9{,}63  & Faiblement visqueux \\
+  0{,}5 & 0{,}493 & 12{,}7  & Visqueux modéré \\
+  1     & 0{,}400 & 15{,}7  & Visqueux \\
+  2     & 0{,}309 & 20{,}3  & Très visqueux \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+
+\section{Lien avec le jet forcé (CIJ)}
+
+Dans le procédé \emph{Continuous Inkjet}, un actionneur piézoélectrique impose une perturbation à fréquence $f$. Le jet avançant à vitesse $U$, la longueur d'onde imposée est :
+\[
+  \lambda = \frac{U}{f}
+  \qquad;\qquad
+  k = \frac{2\pi f}{U}
+  \qquad;\qquad
+  x = kR = \frac{2\pi R\,f}{U}
+\]
+
+\begin{recette}[Choix de la fréquence]
+\begin{itemize}
+  \item \textbf{Instabilité possible} si $\lambda \geq 2\pi R$, soit :
+    $\displaystyle\quad f \leq \frac{U}{2\pi R}$
+  \item \textbf{Forçage optimal} (section~\ref{sec:xmax_oh}) :
+    $\displaystyle\quad \boxed{f_{\text{opt}} = \frac{U}{2\pi R\,\sqrt{\,2 + 3\sqrt{2}\;\Oh\,}}}$
+  \item Approximation inviscide ($\Oh \ll 1$) : $f_{\text{opt}} \approx U/(9\,R)$.
+  \item Nombre de gouttes par seconde $\approx f$ (une goutte par période).
+\end{itemize}
+\end{recette}
+
+\begin{astuce}[Validité de l'analyse linéaire]
+L'analyse linéaire de Rayleigh est valide tant que $\We > 2\sqrt{2} \approx 2{,}8$ (Keller \emph{et al.}). En conditions CIJ ($U \sim \SI{20}{m/s}$, $R \sim \SI{30}{\micro m}$), $\We \gg 1$ : cette condition est toujours largement vérifiée.
+\end{astuce}
+
+
+\section{Nombres adimensionnels du jet newtonien}
+\label{sec:adim_newtonien}
+
+Les nombres adimensionnels permettent de caractériser le régime d'éjection et de comparer des fluides entre eux.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{>{\bfseries\sffamily}l l p{5.5cm}}
+\toprule
+Nombre & Définition & Interprétation \\
+\midrule
+$\Rey$ & $\displaystyle\frac{\rho\,U\,d}{\eta}$ &
+  Inertie \emph{vs.} viscosité. \\[4pt]
+$\We$ & $\displaystyle\frac{\rho\,U^2\,d}{\sigma}$ &
+  Inertie \emph{vs.} capillarité. \\[4pt]
+$\Ca$ & $\displaystyle\frac{\eta\,U}{\sigma}$ &
+  Viscosité \emph{vs.} capillarité. \\[4pt]
+$\Oh$ & $\displaystyle\frac{\eta}{\sqrt{\rho\,\sigma\,d}}$ &
+  Dissipation visqueuse \emph{vs.} capillarité inertielle. \\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallskip
+\noindent avec $d = 2R$ le diamètre du jet, $\rho$ la masse volumique, $\eta$ la viscosité dynamique, $\sigma$ la tension de surface, et $U$ la vitesse du jet.
+
+\begin{astuce}[Ce que les nombres vous disent sur le breakup]
+\begin{itemize}
+  \item $\sigma \uparrow$ $\Rightarrow$ capillarité plus forte $\Rightarrow$ breakup plus rapide $\Rightarrow$ $L_b \downarrow$
+  \item $\eta \uparrow$ ($\Oh \uparrow$) $\Rightarrow$ croissance ralentie $\Rightarrow$ filament plus tenace $\Rightarrow$ $L_b \uparrow$
+  \item $U \uparrow$ $\Rightarrow$ le jet parcourt plus de distance pendant la croissance $\Rightarrow$ $L_b \uparrow$
+\end{itemize}
+\end{astuce}
+
+
+\section{Limites en fréquence}
+
+\begin{formule}[Bornes en fréquence]
+\[
+  \underbrace{f_{\min} \approx \frac{U}{L_{\text{obs}}}}_{\text{au moins 1 onde visible}}
+  \;\;<\;\; f \;\;<\;\;
+  \underbrace{f_{\max} = \frac{U}{2\pi R}}_{\text{condition d'instabilité}}
+\]
+avec la fréquence optimale (section~\ref{sec:xmax_oh}) :
+$\displaystyle\quad f_{\text{opt}} = \frac{U}{2\pi R\,\sqrt{2 + 3\sqrt{2}\,\Oh}}$\quad
+($\approx U/(9R)$ si $\Oh \ll 1$).
+\end{formule}
+
+
+%
+%   CHAPITRE 3 — HYDRAULIQUE DE LA BUSE (BERNOULLI)
+%
+%========================================================================================
+
+\chapter{Hydraulique de la buse}
+\label{chap:bernoulli}
+
+Ce chapitre présente le calcul de la vitesse de sortie $U_2$ et du débit $Q$ à partir de la pression imposée en amont de la buse. C'est la première étape avant d'appliquer la théorie de Rayleigh--Plateau.
+
+\section{Architecture du corps de buse}
+
+Le dispositif d'éjection Markem-Imaje se compose de trois éléments en série :
+\begin{enumerate}
+  \item Un \textbf{actionneur piézoélectrique} qui impose une perturbation de pression sinusoïdale en amont.
+  \item Un \textbf{réservoir} cylindrique (diamètre $D_1 \approx \SI{500}{\micro m}$, longueur $\approx \SI{500}{\micro m}$).
+  \item La \textbf{buse d'éjection} proprement dite (diamètre $D_2$, longueur $L$).
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \node[anchor=south west, inner sep=0] (image) at (0,0)
+    {\includegraphics[width=0.88\textwidth]{Figures/cds_comsol.pdf}};
+  % Libellés repris de la figure Inkscape/LaTeX de la thèse (cds.eps_tex)
+  \begin{scope}[x={(image.south east)}, y={(image.north west)}]
+    \node[anchor=base west] at (0.64098323, {0.234/0.76585013}) {\small Réservoir};
+    \node[anchor=base west] at (0.589, {0.177/0.76585013}) {\small Buse};
+    \node[anchor=base west] at (0.9, {0.74/0.76585013}) {\small $|\underline{v}|\,(\si{m/s})$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Simulation COMSOL (régime stationnaire) de l'écoulement dans le corps de stimulation (fluide newtonien) : coupe 3D et champ de module de vitesse (d'après Rosello~\cite{rosello2018}). Les vitesses amont dans le réservoir sont faibles devant la vitesse dans la buse, ce qui motive l'approximation $U_1\approx 0$ dans le calcul hydraulique.}
+\label{fig:corps_buse}
+\end{figure}
+
+Les dimensions exactes de la buse dépendent du modèle utilisé. À titre d'exemple, la buse GS$_1$ caractérisée par Rosello~\cite{rosello2018} présente les dimensions suivantes :
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l l l}
+\toprule
+\textbf{Paramètre} & \textbf{Symbole} & \textbf{Valeur (GS$_1$)} \\
+\midrule
+Diamètre de sortie & $D_2$ ($d_{out}$) & \SI{67}{\micro m} \\
+Diamètre d'entrée (avec chanfrein) & $d_{in}$ & \SI{78.5}{\micro m} \\
+Longueur buse & $L$ ($l$) & \SI{75}{\micro m} \\
+Longueur chanfrein & $l_c$ & \SI{7}{\micro m} \\
+Diamètre réservoir & $D_1$ & \SI{500}{\micro m} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{attention}[Dimensions indicatives]
+Les dimensions ci-dessus sont celles de la buse GS$_1$ de la thèse de Rosello~\cite{rosello2018}. La buse montée sur votre banc peut différer. Le rapport $L/D_2 \approx 1{,}1$ est toutefois représentatif des buses Markem-Imaje.
+\end{attention}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.35\textwidth]{Figures/buseReelle}
+\caption{Image MEB d'une buse d'éjection Markem-Imaje (d'après Rosello~\cite{rosello2018}).}
+\label{fig:buse_meb}
+\end{figure}
+
+\begin{attention}[Fréquence de résonance du piézo]
+L'actionneur piézoélectrique possède une fréquence de résonance propre (typiquement de l'ordre de \SI{60}{kHz}) qui dépend du corps de stimulation et du piézo installé. Cette fréquence ne coïncide pas nécessairement avec la fréquence optimale de l'instabilité $f_{\text{opt}}$ (section~\ref{sec:xmax_oh}). Il est possible de travailler hors résonance en augmentant l'amplitude du signal --- voir le chapitre~\ref{chap:protocoles}.
+\end{attention}
+
+
+\section{Équation de Bernoulli modifiée}
+
+On considère l'écoulement entre l'entrée (section~1, diamètre $D_1$) et la sortie (section~2, diamètre $D_2$, longueur $L$) de la buse.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2,
+  thick, >=Stealth,
+  fluid/.style={fill=bleuClair, draw=bleuUGA}
+]
+  % Chambre amont (large)
+  \draw[fluid] (0,1.2) -- (2,1.2) -- (2,0.3) -- (4,0.3) -- (4,-0.3) -- (2,-0.3) -- (2,-1.2) -- (0,-1.2) -- cycle;
+  % Annotations
+  \draw[<->, orangeAccent, thick] (-0.3,-1.2) -- (-0.3,1.2);
+  \node[font=\sffamily\small, orangeAccent, anchor=east] at (-0.4,0) {$D_1$};
+  \draw[<->, orangeAccent, thick] (2.9,-0.3) -- (2.9,0.3);
+  \node[font=\sffamily\small, orangeAccent, anchor=west] at (3,0) {$D_2$};
+  \draw[<->, orangeAccent, thick] (2,-0.6) -- (4,-0.6);
+  \node[font=\sffamily\small, orangeAccent, anchor=north] at (3,-0.65) {$L$};
+  % Vitesses
+  \draw[->, bleuUGA, very thick] (0.5,0) -- (1.5,0) node[midway, above, font=\sffamily\small] {$U_1 \approx 0$};
+  \draw[->, bleuUGA, very thick] (4.1,0) -- (5,0) node[midway, above, font=\sffamily\small] {$U_2$};
+  % Pression
+  \node[font=\sffamily\small, bleuUGA] at (1,0.7) {$P_1 = \Delta p$};
+  \node[font=\sffamily\small, bleuUGA] at (4.5,0.7) {$P_2 = 0$};
+  % Contraction
+  \node[font=\sffamily\tiny, black!60] at (2.3,1.5) {contraction};
+\end{tikzpicture}
+\end{center}
+
+D'après l'équation de Bernoulli avec pertes de charge et pression capillaire :
+
+\begin{formule}[Bernoulli modifié pour une buse]
+\[
+  \boxed{
+  \Delta p = \underbrace{\frac{1}{2}\rho\bigl(U_2^2 - U_1^2\bigr)}_{\text{énergie cinétique}}
+    + \underbrace{\frac{1}{2}\rho\,K_{RB}\,U_2^2}_{\text{perte singulière}}
+    + \underbrace{\frac{32\,\eta\,L}{D_2^2}\,U_2}_{\text{Poiseuille (régulière)}}
+    + \underbrace{\frac{2\,\sigma}{D_2}}_{\text{Laplace}}
+  }
+\]
+\end{formule}
+
+\noindent avec :
+\begin{itemize}
+  \item $\Delta p$ : pression imposée en amont (gauge),
+  \item $U_1, U_2$ : vitesses d'entrée et de sortie,
+  \item $K_{RB} \approx 0{,}5$ : coefficient de perte de charge singulière (contraction brusque),
+  \item $\eta$ : viscosité dynamique,
+  \item $\sigma$ : tension de surface,
+  \item $\rho$ : masse volumique.
+\end{itemize}
+
+\begin{attention}[Terme de perte singulière]
+Le coefficient $K_{RB}$ est \textbf{multiplié par} $\rho$ : $\frac{1}{2}\rho K_{RB}U_2^2$. Une erreur fréquente est d'oublier $\rho$ dans ce terme, ce qui sous-estime la perte singulière d'un facteur $\sim\!1000$.
+\end{attention}
+
+\subsection{Limites du modèle analytique}
+
+Le calcul ci-dessus repose sur deux hypothèses fortes qui ne sont qu'approximativement vérifiées dans une buse CIJ~\cite{rosello2018} :
+
+\paragraph{Écoulement non établi.}
+La longueur d'établissement d'un écoulement de Poiseuille dans un tube est~:
+\[
+  \frac{L_e}{D_2} \approx \bigl[(0{,}619)^{1{,}6} + (0{,}0567\,\Rey)^{1{,}6}\bigr]^{1/1{,}6}
+\]
+Pour $\Rey \in [100, 200]$ (typique CIJ), $L_e \approx 6$ à $11 \times D_2$. Or la buse a un rapport $L/D_2 \approx 1{,}1$ : \textbf{l'écoulement n'est pas du tout établi} en sortie. Le profil de vitesse réel diffère significativement d'un profil de Hagen-Poiseuille, et le terme de perte régulière ($32\eta L / D_2^2$) n'est qu'une approximation.
+
+\paragraph{$K_{RB}$ est une approximation.}
+Le coefficient de Borda $K_{RB} = (D_2/D_C - 1)^2 \approx 0{,}5$ suppose une contraction brusque idéale. En réalité, il ne prend en compte ni les frottements pariétaux au niveau de la contraction, ni les zones de recirculation. Les simulations numériques (Rosello~\cite{rosello2018}) montrent un comportement non linéaire à faible viscosité ($\eta \lesssim \SI{3}{mPa.s}$) où la vitesse peut \emph{augmenter} avec la viscosité --- résultat contre-intuitif dû à la dissipation des recirculations par la viscosité.
+
+\paragraph{Contraction du jet.}
+En sortie de buse, le jet subit une légère contraction : son diamètre effectif $d_{\text{jet}}$ est inférieur à $D_2$, avec un coefficient $\chi = d_{\text{jet}}/D_2 \approx 0{,}92$--$0{,}94$ pour les conditions CIJ typiques. Le rayon $R$ à utiliser dans les formules de Rayleigh--Plateau est donc $R = \chi\,D_2/2$, légèrement inférieur au rayon géométrique de la buse.
+
+\begin{astuce}[En pratique]
+Malgré ces limitations, le modèle de Bernoulli modifié donne un \textbf{bon ordre de grandeur} de la vitesse de sortie (erreur $< 20\,\%$ dans la plupart des cas). Pour des calculs précis, une simulation numérique est nécessaire.
+\end{astuce}
+
+\section{Simplification ($U_1 \approx 0$)}
+
+D'après la conservation du débit, $U_1 = (D_2/D_1)^2\,U_2$. Pour une buse typique avec $D_2 \ll D_1$, on a $U_1 \approx 0$. L'équation se réduit à :
+\[
+  \Delta p = \frac{1}{2}\rho\bigl(1 + K_{RB}\bigr)\,U_2^2
+    + \frac{32\,\eta\,L}{D_2^2}\,U_2
+    + \frac{2\,\sigma}{D_2}
+\]
+
+C'est une équation du second degré en $U_2$ :
+\[
+  a\,U_2^2 + b\,U_2 + c = 0
+\]
+avec :
+\begin{align*}
+  a &= \tfrac{1}{2}\rho(1 + K_{RB}) \\
+  b &= \frac{32\,\eta\,L}{D_2^2} \\
+  c &= \frac{2\sigma}{D_2} - \Delta p
+\end{align*}
+
+\begin{formule}[Vitesse de sortie]
+\[
+  \boxed{U_2 = \frac{-b + \sqrt{b^2 - 4ac}}{2a}}
+\]
+(on prend la racine positive)
+\end{formule}
+
+\section{Débit volumique}
+
+Le débit volumique en sortie de buse est :
+\[
+  \boxed{Q = \frac{\pi D_2^2}{4}\;U_2}
+\]
+
+\begin{example}[Application numérique --- buse GS$_1$]
+\label{ex:markem}
+Paramètres de la buse GS$_1$ (Rosello~\cite{rosello2018}), représentative des buses Markem-Imaje. \textbf{Les dimensions exactes de votre buse peuvent différer.}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l l l}
+\toprule
+\textbf{Paramètre} & \textbf{Symbole} & \textbf{Valeur} \\
+\midrule
+Diamètre de sortie & $D_2$ & \SI{67}{\micro m} ($R \approx \SI{33{,}5}{\micro m}$) \\
+Longueur de buse & $L$ & \SI{75}{\micro m} \\
+Diamètre réservoir & $D_1$ & \SI{500}{\micro m} \\
+Coefficient de perte & $K_{RB}$ & $\approx 0{,}5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Pour de l'eau ($\eta = \SI{1}{mPa.s}$, $\sigma = \SI{72}{mN/m}$, $\rho = \SI{1000}{kg/m^3}$) sous $\Delta p = \SI{2{,}5}{bar}$ :
+\begin{align*}
+  a &= \tfrac{1}{2} \times 1000 \times 1{,}5 = 750\;\text{kg/m}^3 \\
+  b &= \frac{32 \times 10^{-3} \times 75 \times 10^{-6}}{(67 \times 10^{-6})^2} \approx 534\;\text{Pa\,s/m} \\
+  c &= \frac{2 \times 0{,}072}{67 \times 10^{-6}} - 2{,}5 \times 10^5 = 2149 - 250000 \approx -2{,}48 \times 10^5\;\text{Pa}
+\end{align*}
+
+D'où $U_2 \approx \SI{18}{m/s}$ et $Q \approx \SI{3{,}8}{mL/min}$.
+\end{example}
+
+\begin{attention}[Limites en viscosité du dispositif]
+Ce calcul montre que pour de l'eau, une pression de \SI{2{,}5}{bar} suffit largement. Mais pour un fluide de viscosité $\eta = \SI{10}{mPa.s}$, le terme de Poiseuille ($b\,U_2$) devient \textbf{dix fois plus grand} et la pression nécessaire augmente fortement.
+
+La capacité du banc (typiquement jusqu'à \textbf{\SI{7}{bar}}) rend possible le travail avec des viscosités supérieures à \SI{10}{mPa.s} dans certains cas (par exemple autour de \SI{20}{mPa.s}), mais cela dépend de la buse, de la température et de la rhéologie~: il faut donc \textbf{valider au cas par cas} avec ce calcul et l'observation du jet.
+\end{attention}
+
+\section{Analyse des termes de pression}
+
+L'importance relative de chaque terme varie selon la viscosité du fluide :
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{>{\sffamily}l c c c c}
+\toprule
+\textbf{Terme} & \textbf{Eau} & \textbf{$\eta=\SI{0{,}1}{Pa.s}$} & \textbf{$\eta=\SI{0{,}5}{Pa.s}$} & \textbf{$\eta=\SI{1}{Pa.s}$} \\
+\midrule
+Cinétique & Dominant & Important & Faible & Faible \\
+Poiseuille & Négl. & Important & Dominant & Dominant \\
+Singulière & Important & Important & Faible & Faible \\
+Laplace & Négl. & Négl. & Négl. & Négl. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{astuce}[Éjection de fluides visqueux]
+Pour les fluides visqueux à très visqueux ($\eta = \SI{10}{mPa.s}$ à \SI{1}{Pa.s}), le terme de Poiseuille ($\propto \eta\,U_2$) domine la perte de charge. La pression nécessaire augmente considérablement avec la viscosité. Pour $\eta = \SI{1}{Pa.s}$, il faut typiquement $> \SI{10}{bar}$.
+\end{astuce}
+
+
+%========================================================================================
+%
+%   CHAPITRE 4 — GOUTTES, SATELLITES ET RÉGIMES DE BRISURE
+%
+%========================================================================================
+
+\chapter{Gouttes, satellites et régimes de brisure}
+\label{chap:adim}
+
+\section{Dripping \emph{vs.} Jetting}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{>{\sffamily\bfseries}l p{5.2cm} p{5.2cm}}
+\toprule
+& \textbf{Dripping} & \textbf{Jetting} \\
+\midrule
+Description & Goutte qui grossit à la buse, détachement intermittent & Jet continu, breakup à distance \\
+$\We$ typique & $< 4$--8 & $> 4$--8 \\
+Contrôle par $f$ & Peu d'effet & Contrôle direct de $\lambda$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La transition dripping $\to$ jetting se produit quand $\We \gtrsim 4$--8 selon la géométrie~\cite{clanet1999}.
+
+
+\section{Modes de breakup}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  % Mode 1 : propre
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\sffamily\small\bfseries, bleuUGA] at (2,1.5) {(a) Mono-goutte uniforme};
+    \draw[thick, bleuUGA] (0,0.4) -- (1.2,0.4);
+    \draw[thick, bleuUGA] (0,-0.4) -- (1.2,-0.4);
+    \draw[thick, bleuUGA] (1.2,0.4) .. controls (1.6,0.55) and (2.0,0.25) .. (2.4,0.45)
+      .. controls (2.7,0.2) and (3.0,0.5) .. (3.2,0.1);
+    \draw[thick, bleuUGA] (1.2,-0.4) .. controls (1.6,-0.55) and (2.0,-0.25) .. (2.4,-0.45)
+      .. controls (2.7,-0.2) and (3.0,-0.5) .. (3.2,-0.1);
+    \fill[bleuUGA!60] (3.8,0) circle (0.32);
+    \fill[bleuUGA!60] (4.7,0) circle (0.32);
+  \end{scope}
+  % Mode 2 : satellites
+  \begin{scope}[shift={(0,-2.5)}]
+    \node[font=\sffamily\small\bfseries, orangeAccent] at (2,1.5) {(b) Avec satellites};
+    \draw[thick, orangeAccent] (0,0.4) -- (1.2,0.4);
+    \draw[thick, orangeAccent] (0,-0.4) -- (1.2,-0.4);
+    \draw[thick, orangeAccent] (1.2,0.4) .. controls (1.6,0.6) and (2.0,0.2) .. (2.4,0.5)
+      .. controls (2.7,0.15) and (3.0,0.55) .. (3.2,0.08);
+    \draw[thick, orangeAccent] (1.2,-0.4) .. controls (1.6,-0.6) and (2.0,-0.2) .. (2.4,-0.5)
+      .. controls (2.7,-0.15) and (3.0,-0.55) .. (3.2,-0.08);
+    \fill[orangeAccent!60] (3.7,0) circle (0.32);
+    \fill[orangeAccent!40] (4.25,0) circle (0.12);
+    \fill[orangeAccent!60] (4.8,0) circle (0.32);
+    \fill[orangeAccent!40] (5.35,0) circle (0.12);
+  \end{scope}
+  % Mode 3 : beads-on-string
+  \begin{scope}[shift={(0,-5)}]
+    \node[font=\sffamily\small\bfseries, rougeNOK] at (2,1.5) {(c) Beads-on-string (élastique)};
+    \draw[thick, rougeNOK] (0,0.3) -- (1.0,0.3);
+    \draw[thick, rougeNOK] (0,-0.3) -- (1.0,-0.3);
+    \draw[thick, rougeNOK] (1.0,0.3) .. controls (1.3,0.45) and (1.5,0.05) .. (1.7,0.05);
+    \draw[thick, rougeNOK] (1.0,-0.3) .. controls (1.3,-0.45) and (1.5,-0.05) .. (1.7,-0.05);
+    \draw[thick, rougeNOK] (1.7,0.05) -- (2.1,0.05);
+    \draw[thick, rougeNOK] (1.7,-0.05) -- (2.1,-0.05);
+    \fill[rougeNOK!50] (2.35,0) circle (0.35);
+    \draw[thick, rougeNOK] (2.7,0.05) -- (3.3,0.05);
+    \draw[thick, rougeNOK] (2.7,-0.05) -- (3.3,-0.05);
+    \fill[rougeNOK!50] (3.55,0) circle (0.35);
+    \draw[thick, rougeNOK] (3.9,0.05) -- (4.4,0.05);
+    \draw[thick, rougeNOK] (3.9,-0.05) -- (4.4,-0.05);
+    \fill[rougeNOK!50] (4.65,0) circle (0.35);
+  \end{scope}
+\end{tikzpicture}
+\caption{Trois modes de breakup typiques. (a)~Breakup propre mono-goutte. (b)~Satellites (fluide peu visqueux). (c)~\emph{Beads-on-string} (fluide viscoélastique).}
+\label{fig:breakup_modes}
+\end{figure}
+
+
+\section{Formation de satellites}
+\label{sec:satellites}
+
+Lors de la brisure, le ligament de fluide entre deux renflements principaux peut se contracter en une goutte secondaire (\textbf{satellite}) plus petite. Un repère souvent cité, discuté par Pimbley et Lee~\cite{pimbley1977}, est qu'une \textbf{séparation nette} de satellites devient possible pour des longueurs d'onde suffisamment grandes, typiquement de l'ordre de~:
+\[
+  \frac{\lambda}{2R} \gtrsim 5{,}4
+  \qquad\Longleftrightarrow\qquad
+  kR \lesssim 0{,}58
+\]
+\noindent (avec $k = 2\pi/\lambda$). \textbf{Attention : ce n'est pas un critère absolu}~; les auteurs soulignent que l'apparition et surtout la \emph{séparation} (ou la formation \og~frustrée~\fg{} puis fusion rapide) dépendent fortement de l'amplitude de perturbation et des conditions opératoires.
+
+Or la longueur d'onde la plus instable donne $\lambda_p/(2R) = 4{,}51 < 5{,}4$~: \textbf{selon ce repère simplifié, on s'attend donc à peu (voire pas) de satellite séparé} au forçage optimal. En pratique, des satellites peuvent néanmoins être observés hors optimum selon l'amplitude et la dynamique de séparation.
+
+Trois cas de figure pour le satellite :
+\begin{itemize}
+  \item \textbf{Satellite lent} : sa vitesse est inférieure au train de gouttes $\Rightarrow$ il fusionne avec la goutte qui le \emph{précède}.
+  \item \textbf{Satellite rapide} : sa vitesse est supérieure $\Rightarrow$ il fusionne avec la goutte qui le \emph{suit}.
+  \item \textbf{Satellite «\,infini\,»} : même vitesse que les gouttes principales $\Rightarrow$ il persiste indéfiniment.
+\end{itemize}
+
+Pimbley et Lee~\cite{pimbley1977} discutent ces trois régimes en fonction du nombre d'onde réduit $kR$ et de l'amplitude initiale de perturbation $\delta_0/R$. Autour de $kR \approx 0{,}58$ (soit $\lambda/(2R) \approx 5{,}4$), on retrouve l'ordre de grandeur de transition souvent utilisé comme repère.
+
+En pratique~:
+\begin{itemize}
+  \item \textbf{Fluide peu visqueux} ($\Oh \ll 1$, $\Z \gg 10$) : forte tendance aux satellites.
+  \item \textbf{Fluide visqueux} ($\Oh \sim 0{,}1$--$1$) : satellites réduites voire absentes.
+  \item \textbf{Fréquence mal choisie} : écart à $f_{\text{opt}}$ favorise les satellites.
+  \item \textbf{Fluide viscoélastique} : remplacement par des \emph{beads-on-string}.
+\end{itemize}
+
+\begin{attention}[Validit\'e --- ne pas g\'en\'eraliser]
+Le rep\`ere $\lambda/(2R)\approx 5{,}4$ provient de mod\`eles id\'ealis\'es (analyses 1D / faible viscosit\'e) et doit \^etre interpr\'et\'e comme un \textbf{ordre de grandeur} dans des conditions \textbf{quasi newtoniennes} et \textbf{quasi inviscides} ($\Oh\ll 1$), pour des perturbations \textbf{axisym\'etriques variqueuses} (\og\,ventres/cols\,\fg{}).\newline
+D\`es que la viscosit\'e augmente, ou en pr\'esence d'\textbf{visco\'elasticit\'e}, de mouillage, de non-lin\'earit\'es fortes, ou d'effets exp\'erimentaux (bulle, temp\'erature, buse), la formation et surtout la \emph{s\'eparation} des satellites peut changer significativement.
+\end{attention}
+
+\subsection{Carte de jetabilit\'e (Derby)}
+
+La carte classique de Derby~\cite{derby2010} délimite quatre zones dans le plan $(\Rey, \Z)$, et sert de repère pratique pour anticiper la propension à former des satellites dans des conditions proches du newtonien.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.88\textwidth]{Figures/derby_printability.png}
+\caption{Carte de jetabilité / \emph{printability window} d'après Derby~\cite{derby2010}. Rappel : les critères usuels combinent $\Z=1/\Oh$ et $\We$ pour identifier une zone de formation de gouttes stable (trop visqueux, satellites, énergie insuffisante, splashing).}
+\label{fig:jetabilite}
+\end{figure}
+
+\begin{attention}[Limites d'interprétation (CIJ / viscosité)]
+Cette carte a été établie pour des situations d'\textbf{éjection de gouttes} (souvent en \emph{Drop-on-Demand}) et pour des fluides \textbf{faiblement visqueux} et \textbf{quasi newtoniens}. Dans un dispositif \textbf{CIJ} (RheoDrop/Markem-Imaje), la dynamique est imposée par un forçage typique $f\approx\SI{60}{kHz}$ et par la stabilité du jet~: utiliser la carte comme \textbf{heuristique} (ordre de grandeur), sans généraliser à des fluides viscoélastiques, fortement non newtoniens, ou à des régimes très visqueux.
+\end{attention}
+
+\begin{formule}[Limites de jetabilité]
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{>{\sffamily\bfseries}l c p{6.5cm}}
+\toprule
+Limite & Critère & Conséquence \\
+\midrule
+Trop visqueux & $\Z < 1$ \;($\Oh > 1$) & La dissipation visqueuse empêche l'éjection. \\
+Satellites & $\Z > 14$ \;($\Oh < 0{,}07$) & Le fluide est trop peu visqueux : satellites. \\
+Énergie insuffisante & $\We < 4$ & Pas de formation de goutte. \\
+Splashing & $\We > 50$ & La goutte s'écrase et éclabousse à l'impact. \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{formule}
+
+\subsection{Fen\^etre pratique}
+
+\begin{recette}[Fenêtre pratique pour un fluide CIJ]
+\begin{center}
+$1 < \Z < 14 \quad;\quad 4 < \We < 50 \quad;\quad f \leq \dfrac{U}{2\pi R}$
+\end{center}
+\vspace{0.5em}
+\noindent En ordres de grandeur typiques : $\eta \sim \SI{1}{mPa.s}$--$\SI{15}{mPa.s}$, $\sigma \sim \SI{20}{mN/m}$--$\SI{40}{mN/m}$, $U \sim \SI{3}{m/s}$--$\SI{10}{m/s}$.
+\end{recette}
+
+
+\section{Taille des gouttes}
+
+\subsection{Conservation du volume}
+
+En régime mono-goutte, chaque période $\lambda$ du jet produit une goutte de volume $V = \pi R^2 \lambda = \pi R^2 U/f$. D'où :
+
+\begin{formule}[Diamètre de goutte]
+\[
+  \boxed{D = \left(\frac{6V}{\pi}\right)^{1/3}
+  = \left(\frac{6 R^2 U}{f}\right)^{1/3}}
+\]
+\end{formule}
+
+C'est un estimateur de premier ordre. Si le $D$ mesuré est très différent, il y a soit des satellites, soit un problème de mesure.
+
+\subsection{Nombre d'ondes visibles}
+
+Sur une zone d'observation de longueur $L_{\text{obs}}$ :
+$\displaystyle N = \frac{L_{\text{obs}}}{\lambda} = \frac{f\,L_{\text{obs}}}{U}$
+
+
+\section{Longueur de brisure $L_b$}
+
+\subsection{Modèle exponentiel}
+
+La perturbation d'amplitude initiale $\delta_0$ croît exponentiellement :
+$a(t) = \delta_0\,e^{\gamma\,t}$.
+Le breakup se produit quand $a(t) \sim R$. D'où :
+
+\begin{formule}[Longueur de brisure]
+\[
+  \boxed{L_b = \frac{U}{\gamma}\,\ln\!\left(\frac{R}{\delta_0}\right)}
+\]
+\end{formule}
+
+Les trois ingrédients sont :
+\begin{enumerate}
+  \item $U$ : vitesse du jet (via le calcul de Bernoulli, chapitre~\ref{chap:bernoulli}).
+  \item $\gamma$ : taux de croissance (via la relation de dispersion de Weber, section~\ref{sec:weber}).
+  \item $\delta_0$ : amplitude initiale de la perturbation.
+\end{enumerate}
+
+\subsection{Estimation de $\gamma$}
+
+Dans l'expression de $L_b$, $\delta_0$ est l'\textbf{amplitude initiale} (en mètres) de la perturbation sur le rayon du jet. En pratique, $\delta_0$ est \textbf{très difficile à obtenir directement} : on impose une amplitude via la \textbf{tension du piézo} de l'actionneur, mais la relation entre cette tension et la modulation réelle du rayon du jet n'est ni directe ni strictement linéaire. Elle dépend de la réponse électromécanique (résonance, montage), de l'hydrodynamique dans le corps de stimulation, et des conditions opératoires.
+
+\begin{attention}[Conséquence pratique]
+On traite donc souvent $\delta_0$ comme un \textbf{paramètre effectif} du montage (à réglages fixés), et on privilégie une \textbf{calibration} sur un fluide de référence plutôt qu'une mesure absolue de $\delta_0$.
+\end{attention}
+
+\subsubsection*{Méthode 1 : calibration expérimentale}
+
+\begin{recette}[Méthode pratique (recommandée)]
+\begin{enumerate}
+  \item Travailler au forçage : $\lambda = U/f$ est imposée.
+  \item Choisir $f \approx f_{\text{opt}}$ (section~\ref{sec:xmax_oh}) ; pour l'eau, $\Oh \ll 1 \Rightarrow f_{\text{opt}} \approx U/(9R)$.
+  \item Mesurer $L_b$ sur un fluide de référence (eau).
+  \item En déduire $\ln(R/\delta_0)/\gamma_{\text{ref}}$ par inversion.
+  \item Comparer les autres fluides par ratio : $L_b / L_{b,\text{ref}}$.
+\end{enumerate}
+\end{recette}
+
+\subsubsection*{Méthode 2 : échelle capillaire}
+
+\[
+  \gamma = C(\Oh, kR)\;\sqrt{\frac{\sigma}{\rho\,R^3}}
+\]
+avec $C(\Oh, kR)$ le préfacteur de la relation de Weber (section~\ref{sec:weber}).
+
+\subsection{Sensibilités paramétriques}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{>{\sffamily\bfseries}c c c p{5cm}}
+\toprule
+Paramètre & Variation & Effet sur $L_b$ & Mécanisme \\
+\midrule
+$\sigma$ & $\uparrow$ & $L_b \;\downarrow$ & Croissance capillaire plus rapide \\
+$\rho$ & $\uparrow$ & $L_b \;\uparrow$ & Inertie freine la croissance \\
+$R$ & $\uparrow$ & $L_b \;\uparrow$ & Jets plus gros cassent plus loin \\
+$\eta$ & $\uparrow$ & $L_b \;\uparrow$ & Dissipation visqueuse \\
+$U$ & $\uparrow$ & $L_b \;\uparrow$ & Le jet parcourt plus de distance \\
+Élasticité & $\uparrow$ & $L_b \;\uparrow$ & Retarde le pincement \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\section{Indicateurs mesurables}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{>{\sffamily}l l l}
+\toprule
+\textbf{Grandeur} & \textbf{Symbole} & \textbf{Comment l'obtenir} \\
+\midrule
+Longueur de brisure & $L_b$ & Distance buse $\to$ premier détachement \\
+Diamètre jet & $d$ & Mesure sur image, proche de la buse \\
+Diamètre goutte & $D$ & Mesure sur image, après breakup \\
+Nombre de satellites & $N_{\text{sat}}$ & Comptage sur séquence \\
+Stabilité (60\,s) & $\text{CV}(D)$, $\text{CV}(L_b)$ & Coeff.\ de variation ($< 5\,\%$ = bon) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+%========================================================================================
+%
+%   CHAPITRE 5 — FLUIDES NON NEWTONIENS
+%
+%========================================================================================
+
+\chapter{Fluides non newtoniens et rhéologie}
+
+\section{Nombres adimensionnels non newtoniens}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{>{\bfseries\sffamily}l l p{5.5cm}}
+\toprule
+Nombre & Définition & Interprétation \\
+\midrule
+$\Wi$ & $\displaystyle\lambda_{\text{relax}}\,\dot\gamma$ &
+  Élasticité \emph{vs.} écoulement. \\[4pt]
+$\De$ & $\displaystyle\frac{\lambda_{\text{relax}}}{t_{\text{proc}}}$ &
+  Temps de relaxation \emph{vs.} temps du procédé. \\[4pt]
+$\Tr$ & $\displaystyle\frac{\eta_E}{\eta}$ &
+  Ratio viscosité extensionnelle / cisaillement. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{attention}[Élasticité et filaments]
+Un fluide élastique ($\De \gg 1$) retarde le pincement et produit des filaments longs avec un motif caractéristique de \emph{beads-on-string}. Le breakup final est gouverné par un amincissement élasto-capillaire exponentiel de constante de temps $\sim 3\lambda_{\text{relax}}$~\cite{mckinley2005}.
+\end{attention}
+
+\section{Mesures rhéologiques minimales}
+
+Avant toute campagne avec un fluide non newtonien :
+
+\begin{enumerate}
+  \item \textbf{Courbe d'écoulement} $\eta(\dot\gamma)$ : sur la plage $\dot\gamma \sim U/R \sim 10^3$--$10^5\;\text{s}^{-1}$.
+  \item \textbf{Oscillation petite amplitude} : $G'(\omega)$, $G''(\omega)$ pour estimer un temps de relaxation.
+  \item \textbf{Si possible} : viscosité extensionnelle (CaBER, ROJER).
+\end{enumerate}
+
+\section{Modèles simples}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{>{\sffamily\bfseries}l l l}
+\toprule
+Comportement & Modèle & Paramètres \\
+\midrule
+Rhéofluidifiant & Carreau & $\eta_0$, $\eta_\infty$, $\lambda_C$, $n$ \\
+Rhéofluidifiant & Cross & $\eta_0$, $\eta_\infty$, $\tau_{\dot\gamma}$, $n$ \\
+Viscoélastique & Maxwell (1 mode) & $\eta_0$, $\lambda_{\text{relax}}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Le modèle de Cross, utilisé par Rosello~\cite{rosello2018} pour les encres industrielles, s'écrit :
+\[
+  \eta(\dot\gamma) = \eta_\infty + \frac{\eta_0 - \eta_\infty}{(1 + \tau_{\dot\gamma}\,\dot\gamma)^n}
+\]
+où $\tau_{\dot\gamma}$ est un temps caractéristique de la rhéofluidification et $n$ l'indice de loi puissance.
+
+\section{Estimation du temps de relaxation}
+
+Pour les fluides viscoélastiques, le temps de relaxation $\lambda_{\text{relax}}$ est le paramètre clé qui gouverne le comportement du filament lors de la brisure. Deux estimations théoriques classiques existent :
+
+\paragraph{Temps de Zimm.}
+Basé sur la dynamique hydrodynamique de la chaîne en solution diluée :
+\[
+  \lambda_Z = \frac{\eta_s\,[\eta]\,M}{RT}
+\]
+où $\eta_s$ est la viscosité du solvant, $[\eta]$ la viscosité intrinsèque, $M$ la masse molaire, $R$ la constante des gaz et $T$ la température.
+
+\paragraph{Temps de Rouse.}
+Basé sur la dynamique de la chaîne sans interactions hydrodynamiques :
+\[
+  \lambda_R = \frac{6\,\eta_0\,M}{\pi^2\,\rho\,RT}
+\]
+
+Ces deux estimations ne s'appliquent qu'aux \textbf{solutions de polymères} (fluides viscoélastiques). Pour un fluide purement rhéofluidifiant sans élasticité, ces temps n'ont pas de sens physique.
+
+\begin{attention}[Sensibilité extrême au temps de relaxation]
+Rosello~\cite{rosello2018} a montré qu'un écart de seulement $\Delta\lambda_p \approx \SI{0{,}15}{\micro s}$ entre deux encres ($\lambda_p = 0{,}75$ vs $\SI{0{,}9}{\micro s}$) produit des comportements de brisure très différents. Le temps de relaxation, même très faible, a un effet majeur sur la dynamique du jet.
+\end{attention}
+
+
+\section{Conséquences sur le jet}
+
+\begin{itemize}
+  \item \textbf{Rhéofluidification} ($n < 1$) : dans la buse, le cisaillement est fort ($\dot\gamma \sim U/R \sim 10^5\;\text{s}^{-1}$) $\Rightarrow$ viscosité effective diminue. Mais dans la zone de breakup (extension), le comportement est différent.
+  \item \textbf{Élasticité} ($\De \gg 1$) : le temps de relaxation retarde le pincement. Régime d'amincissement élasto-capillaire :
+    \[
+      R_{\min}(t) \propto \exp\!\left(-\frac{t}{3\,\lambda_{\text{relax}}}\right)
+    \]
+    Signature des fluides viscoélastiques, avec \emph{beads-on-string}~\cite{mckinley2005}.
+\end{itemize}
+
+
+\section{Mesure de la viscosité extensionnelle : ROJER}
+
+Le \textbf{ROJER} (\emph{Rayleigh Ohnesorge Jetting Extensional Rheometer}) est une méthode qui utilise le jet lui-même comme rhéomètre élongationnel~\cite{mckinley2005}. Le principe est d'observer la décroissance du diamètre $D_P$ du filament reliant deux gouttes pendant la brisure.
+
+\textbf{Principe :}
+\begin{enumerate}
+  \item On mesure l'évolution temporelle du diamètre du filament $D_P(t)$ entre deux gouttes, à partir des images du jet.
+  \item Pour un fluide \textbf{newtonien}, la décroissance est linéaire : $D_P(t) = D_0[1 - \delta\,e^{\gamma t}]$.
+  \item Pour un fluide \textbf{viscoélastique}, la décroissance devient \textbf{exponentielle} :
+    $D_P/D_0 \propto \exp(-t / 3\lambda_{\text{relax}})$.
+  \item On en déduit le taux d'élongation, la différence de contraintes normales, et la viscosité extensionnelle :
+\end{enumerate}
+\[
+  \dot\varepsilon = -\frac{2}{D_P}\frac{\mathrm{d}D_P}{\mathrm{d}t}
+  \qquad;\qquad
+  \eta_E = \frac{\sigma}{-\mathrm{d}D_P/\mathrm{d}t}
+\]
+
+\begin{astuce}[Intérêt du ROJER]
+Contrairement au CaBER (rhéomètre capillaire classique), le ROJER opère aux \textbf{échelles de temps et de taille réelles} du procédé jet d'encre ($\tau \sim \SI{10}{\micro s}$, $R \sim \SI{30}{\micro m}$). C'est donc la méthode la plus pertinente pour caractériser le comportement extensionnel dans les conditions CIJ. Le banc RheoDrop peut être utilisé directement comme un ROJER.
+\end{astuce}
+
+\begin{attention}[Limitation]
+La méthode requiert que le temps de relaxation du fluide soit au moins de l'ordre du temps capillaire $\tau_c = \sqrt{\rho R^3/\sigma}$ ($\sim\!\SI{30}{\micro s}$ pour le dispositif Markem). Si $\lambda_{\text{relax}} \ll \tau_c$, le filament se rompt trop vite pour observer la décroissance exponentielle, et seule une borne supérieure de $\lambda_{\text{relax}}$ peut être estimée.
+\end{attention}
+
+\section{Application aux fluides visqueux à très visqueux}
+
+Pour des fluides de viscosité $\eta = \SI{10}{mPa.s}$ à \SI{1}{Pa.s} (typiques des solutions de polymères, encres chargées, etc.), les nombres d'Ohnesorge (basés sur $R = \SI{40}{\micro m}$) sont :
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c c c}
+\toprule
+$\eta$ (Pa.s) & $\Oh$ (basé sur $R$) & Régime \\
+\midrule
+0,1 & $\approx 1{,}9$ & Visqueux modéré \\
+0,5 & $\approx 9{,}3$ & Très visqueux \\
+1,0 & $\approx 18{,}6$ & Extrêmement visqueux \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{attention}[Haute viscosité et instabilité]
+Pour $\Oh \gg 1$, la croissance de l'instabilité est très lente mais \textbf{ne disparaît pas}. L'instabilité de Rayleigh--Plateau persiste pour tout nombre d'Ohnesorge ; seul le taux de croissance est réduit. Il faut simplement un temps (et donc une distance) plus long pour que le breakup se produise.
+\end{attention}
+
+
+%========================================================================================
+%
+%   CHAPITRE 6 — PROTOCOLES ET EXPLOITATION
+%
+%========================================================================================
+
+\chapter{Protocoles et exploitation}
+\label{chap:protocoles}
+
+\section{Résonance et hors résonance}
+
+L'actionneur (piézoélectrique) a ses propres fréquences de résonance, qui ne coïncident pas nécessairement avec $f_{\text{opt}}$ du jet.
+
+\begin{recette}[Approche robuste]
+\begin{enumerate}
+  \item Calculer $f_{\text{opt}}$ (section~\ref{sec:xmax_oh}) ; $\approx U/(9R)$ si $\Oh \ll 1$.
+  \item Imposer cette fréquence \textbf{indépendamment} de la résonance.
+  \item Compenser le gain moindre en augmentant l'amplitude du signal.
+  \item Privilégier la \textbf{stabilité} du jet (point de fonctionnement) et la lisibilité des mesures.
+\end{enumerate}
+\end{recette}
+
+\subsection{Sources de dérive}
+\begin{itemize}
+  \item Échauffement de l'actionneur.
+  \item Mouillage de la buse.
+  \item Bulles d'air dans le circuit.
+  \item Sédimentation / évolution du fluide.
+\end{itemize}
+
+
+\section{Protocole de mesure}
+
+\begin{recette}[Un point de mesure $(f, U, \text{fluide})$]
+\begin{enumerate}
+  \item Préparer le fluide, noter la température.
+  \item Purger les bulles ($\sim\!30$\,s).
+  \item Stabiliser pression et débit ($\sim\!30$\,s).
+  \item Régler fréquence et amplitude du piézo.
+  \item Vérifier visuellement le jet.
+  \item Acquérir \textbf{30--60\,s} de vidéo.
+  \item Remplir le gabarit de log.
+  \item Passer au point suivant (changer \textbf{un seul} paramètre).
+\end{enumerate}
+\end{recette}
+
+\section{Gabarit de log}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|p{5cm}|}
+\hline
+\textbf{\sffamily Champ} & \textbf{\sffamily Valeur} \\
+\hline
+Date / Heure & \\
+\hline
+Fluide (nom, lot) & \\
+\hline
+Température ($^\circ$C) & \\
+\hline
+Buse (diamètre, type) & \\
+\hline
+Pression (\si{bar}) / Débit (\si{mL/min}) & \\
+\hline
+Fréquence (\si{Hz}) & \\
+\hline
+Amplitude piézo & \\
+\hline
+Fichier vidéo & \\
+\hline
+Observations & \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Critères OK / NOK}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{>{\sffamily}l >{\color{vertOK}}c >{\color{rougeNOK}}c}
+\toprule
+\textbf{Critère} & \textbf{OK} & \textbf{NOK} \\
+\midrule
+Jet visible et continu & Oui & Dripping ou spray \\
+$\lambda$ mesurable & $\geq 2$ périodes & $< 1$ période \\
+CV(D) & $< 5\,\%$ & $> 10\,\%$ \\
+Bulles dans le circuit & Absentes & Présentes \\
+Débit stable & Fluctuation $< 2\,\%$ & $> 5\,\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Plan d'expérience minimal}
+
+\begin{astuce}[Suggestion de plan]
+\begin{itemize}
+  \item 3 fluides (eau + 2 fluides d'intérêt).
+  \item 5 fréquences autour de $f_{\text{opt}}$ ($0{,}5$; $0{,}75$; $1{,}0$; $1{,}25$; $1{,}5 \times f_{\text{opt}}$).
+  \item 2 pressions / débits.
+  \item 3 répétitions par condition.
+  \item Total : $3 \times 5 \times 2 \times 3 = 90$ points.
+\end{itemize}
+\end{astuce}
+
+
+\section{Données à produire pour le $\beta$-VAE}
+
+Les aspects pratiques liés à la génération du dataset pour le $\beta$-VAE conditionnel (stabilité \emph{vs} reproductibilité, axes de diversité, informations à enregistrer, format d'images) sont détaillés dans la section~\ref{sec:dataset_philo} (chapitre~1) et dans les recommandations pratiques de ce chapitre.
+
+
+%========================================================================================
+%
+%   ANNEXES
+%
+%========================================================================================
+
+\chapter*{Annexes}
+\addcontentsline{toc}{chapter}{Annexes}
+
+\section*{A1 --- Formulaire récapitulatif}
+\addcontentsline{toc}{section}{A1 --- Formulaire récapitulatif}
+
+\begin{formule}[Nombres adimensionnels]
+\[
+\renewcommand{\arraystretch}{2.0}
+\begin{array}{r@{\;=\;}l@{\qquad}l}
+  \Rey & \dfrac{\rho\,U\,d}{\eta} & \text{(inertie / viscosité)} \\
+  \We & \dfrac{\rho\,U^2\,d}{\sigma} & \text{(inertie / capillarité)} \\
+  \Ca & \dfrac{\eta\,U}{\sigma} & \text{(viscosité / capillarité)} \\
+  \Oh & \dfrac{\eta}{\sqrt{\rho\,\sigma\,d}} & \text{(visqueux / capillaire-inertiel)} \\
+  \Z  & 1/\Oh & \text{(inverse, jetabilité)} \\
+  \Wi & \lambda_{\text{relax}}\,\dot\gamma & \text{(élasticité / écoulement)} \\
+  \De & \dfrac{\lambda_{\text{relax}}}{t_{\text{proc}}} & \text{(relaxation / procédé)} \\
+\end{array}
+\]
+\end{formule}
+
+\begin{formule}[Formules clés du jet]
+\[
+\renewcommand{\arraystretch}{2.0}
+\begin{array}{r@{\;:\quad}l}
+  \text{Condition d'instabilité} & \lambda \geq 2\pi R \;\;\Leftrightarrow\;\; kR < 1 \\
+  \text{Mode le plus instable} & x_{\max} = 1/\sqrt{2 + 3\sqrt{2}\,\Oh} \;\; (\approx 0{,}697 \text{ si } \Oh = 0) \\
+  \text{Fréquence optimale} & f_{\text{opt}} = U / (2\pi R\sqrt{2 + 3\sqrt{2}\,\Oh}) \;\; (\approx U/(9R) \text{ si } \Oh \ll 1) \\
+  \text{Fréquence max} & f_{\max} = U / (2\pi R) \\
+  \text{Longueur de brisure} & L_b = \dfrac{U}{\gamma}\,\ln\!\left(\dfrac{R}{\delta_0}\right) \\
+  \text{Diamètre goutte} & D = \left(\dfrac{6\,R^2\,U}{f}\right)^{1/3} \\
+  \text{Échelle capillaire} & \tau_c = \sqrt{\rho\,R^3/\sigma} \\
+\end{array}
+\]
+\end{formule}
+
+\begin{formule}[Bernoulli simplifié pour la buse ($U_1 \approx 0$)]
+\[
+\renewcommand{\arraystretch}{1.8}
+\begin{array}{r@{\;:\quad}l}
+  \text{Pression} & \Delta p = \tfrac{1}{2}\rho(1+K_{RB})U_2^2 + \dfrac{32\eta L}{D_2^2}U_2 + \dfrac{2\sigma}{D_2} \\
+  \text{Débit} & Q = \dfrac{\pi D_2^2}{4}\,U_2 \\
+\end{array}
+\]
+\end{formule}
+
+\begin{formule}[Dispersion de Weber (visqueux)]
+\[
+  \gamma\,\tau_c = -\frac{3}{2}\,\Oh\,x^2 + \sqrt{\frac{9}{4}\,\Oh^2\,x^4 + \frac{1}{2}\,x^2(1-x^2)}
+  \quad\text{avec}\quad x = kR,\;\Oh = \frac{\eta}{\sqrt{\rho\sigma R}}
+\]
+\end{formule}
+
+
+\section*{A2 --- Ordres de grandeur}
+\addcontentsline{toc}{section}{A2 --- Ordres de grandeur}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{>{\sffamily}l c c c c}
+\toprule
+\textbf{Grandeur} & \textbf{Eau} & \textbf{Encre CIJ} & \textbf{Solution polymère} & \textbf{Eau+Glycérol} \\
+\midrule
+$\sigma$ (\si{mN/m}) & 72 & 22--25 & 30--50 & 60--70 \\
+$\eta$ (\si{mPa.s}) & 1 & 4--5 & 5--100+ & 5--8 \\
+$\rho$ (\si{kg/m^3}) & 1000 & 840--880 & 1000--1100 & 1100--1150 \\
+$\lambda_{\text{relax}}$ (\si{\micro s}) & --- & 0,4--5 & 100--$10^5$ & --- \\
+$\Oh$ (basé sur $R = \SI{33}{\micro m}$) & 0,014 & $\sim\!0{,}1$ & 0,1--2+ & $\sim\!0{,}1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Les encres CIJ Markem-Imaje sont des solutions de résine dans un solvant organique (alcool, MEK), avec $\Oh \sim 0{,}1$--$0{,}2$ : dans la zone imprimable de la carte de Derby~\cite{derby2010}.
+
+
+\section*{A3 --- Exemple chiffré complet (eau)}
+\addcontentsline{toc}{section}{A3 --- Exemple chiffré complet}
+
+\begin{recette}[Données de départ (banc RheoDrop, buse GS$_1$)]
+\begin{itemize}
+  \item Buse : $d = \SI{67}{\micro m}$ $\Rightarrow$ $R \approx \SI{33{,}5}{\micro m}$ (dimensions indicatives)
+  \item Fluide : eau ($\sigma = \SI{72}{mN/m}$, $\eta = \SI{1}{mPa.s}$, $\rho = \SI{1000}{kg/m^3}$)
+  \item Pression : $\Delta p = \SI{2{,}5}{bar}$ $\Rightarrow$ $U \approx \SI{18}{m/s}$ (Bernoulli, chap.~\ref{chap:bernoulli})
+\end{itemize}
+\end{recette}
+
+\textbf{Étape 1 --- Nombres adimensionnels :}
+\begin{align*}
+  \Rey &= \frac{1000 \times 18 \times 67 \times 10^{-6}}{10^{-3}} = 1206 \\
+  \We  &= \frac{1000 \times 18^2 \times 67 \times 10^{-6}}{0{,}072} \approx 302 \\
+  \Oh  &= \frac{10^{-3}}{\sqrt{1000 \times 0{,}072 \times 67 \times 10^{-6}}} \approx 0{,}0046
+  \quad\Rightarrow\quad \Z \approx 220
+\end{align*}
+
+\begin{attention}[Lecture de la carte]
+$\Z \approx 240 \gg 14$ : zone \textbf{satellites probables} (eau pure = très faible viscosité). Un fluide plus visqueux ($\eta \sim \SI{5}{mPa.s}$) donnerait $\Z \approx 5$ $\Rightarrow$ zone imprimable.
+\end{attention}
+
+\textbf{Étape 2 --- Fréquences :}
+\begin{align*}
+  f_{\text{opt}} &\approx \frac{U}{9R} = \frac{18}{9 \times 33{,}5 \times 10^{-6}} \approx \SI{60}{kHz} \quad(\text{eau, } \Oh \ll 1) \\
+  f_{\max} &= \frac{U}{2\pi R} \approx \SI{86}{kHz}
+\end{align*}
+
+\textbf{Étape 3 --- Nombre d'onde à une fréquence de forçage de \SI{62{,}5}{kHz} :}
+\[
+  x = \frac{2\pi R\,f}{U} = \frac{2\pi \times 33{,}5 \times 10^{-6} \times 62500}{18} \approx 0{,}73
+\]
+Cette valeur est dans la plage instable ($x < 1$), proche de l'optimum ($x_{\text{opt}} \approx 0{,}70$). \\[0.3cm]
+
+\textbf{Étape 4 --- Diamètre de goutte :}
+\[
+  D = \left(\frac{6 \times (33{,}5 \times 10^{-6})^2 \times 18}{62500}\right)^{1/3}
+  \approx \SI{100}{\micro m}
+\]
+
+\textbf{Étape 5 --- Longueur de brisure :}
+
+Temps capillaire : $\tau_c = \sqrt{\rho R^3/\sigma} \approx \SI{2{,}6}{\micro s}$.
+Taux de croissance max (non visqueux) : $\gamma_{\max} \approx 0{,}34\,/\,\tau_c \approx 1{,}3 \times 10^5\;\text{s}^{-1}$.
+Avec $\ln(R/\delta_0) \approx 12$--$13$ :
+\[
+  L_b \approx \frac{18}{1{,}3 \times 10^5} \times 13 \approx \SI{1{,}8}{mm}
+\]
+
+
+% ============================================================
+%   BIBLIOGRAPHIE
+% ============================================================
+
+\addcontentsline{toc}{chapter}{Références}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+
+\end{document}

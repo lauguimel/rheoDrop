@@ -1,0 +1,636 @@
+\newpage
+
+\section{Contexte de l'étude}
+\label{chap1}
+
+\subsection{L'impression jet d'encre}
+\label{inkjetPrinting}
+
+Le mot \textit{impression} désigne l'action de reproduire un motif sur un substrat. Il est tiré du latin \textit{impreso} qui signifie \og appuyer sur quelque chose \fg{}. Cette appellation historique provient du principe de fonctionnement des premières imprimantes qui était d'imprégner d'encre un modèle solide puis de le mettre en contact avec le substrat. Cette méthode, développée par l'allemand Johannes Gutenberg dans les années $1450$, resta pendant plus de cinq siècles la technique de référence pour réaliser des copies d'ouvrages manuscrits. Malgré son efficacité, elle présente plusieurs inconvénients, motivant le développement de technologies alternatives : d'une part, une modification du motif d'impression nécessite la fabrication d'un nouveau modèle et donc un coût supplémentaire; d'autre part, le nécessaire contact entre substrat et modèle ralentit l'impression et limite ses options.
+
+Tous ces problèmes sont résolus par le développement des imprimantes à jet d'encre. La première d'entre elles est attribuée à Lord William Kelvin, qui obtient un brevet en $1867$ pour un dispositif contrôlant la trajectoire des gouttes d'encre en les déviant via un champ électrostatique. Il développe alors l'ancêtre des premières imprimantes à jet continu (CIJ pour continuous inkjet), qui ne feront leur apparition dans l'industrie que dans les années $1970$. Le modèle solide est alors remplacé par un motif numérisé qui est reproduit par déposition de gouttes d'encre éjectées depuis une tête d'impression. En conséquence, 
+la nature du motif peut être modifiée librement et rapidement. En outre, l'absence de contact entre substrat et modèle procure de nombreux avantages : le séchage est simplifié et accéléré, le substrat peut être en mouvement par rapport à la tête d'impression, il est possible d'imprimer sur des substrats de formes variées. 
+
+Dans les dispositifs d'impression à jet continu (CIJ), le jet est crée en continu et à vitesse élevée, permettant un marquage rapide, idéal pour l'impression de codes barres ou de dates sur des chaines de production industrielles. En contrepartie, la définition de l'impression et les variétés de motifs sont réduites. Pour palier cet inconvénient, une nouvelle technique d'impression est développée dans les années $1980$ : la méthode de goutte à la demande (DoD pour drop-on-demand) dans laquelle les gouttes sont crées une à une dés la sortie de la buse. L'impression est alors plus lente que pour les imprimantes CIJ mais la résolution obtenue est meilleure. Par conséquent, la plupart des imprimantes domestiques de nos jours se basent sur cette dernière technologie. La figure \ref{CIJ_DoD_Basaran} illustre le fonctionnement des deux méthodes d'impression CIJ et DoD.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=0.4]{Figures/Chapitre1/CIJ_DoD_Basaran.png}
+\caption{Les deux méthodes d'impression à jet d'encre les plus courantes. \textbf{a} Technologie CIJ ; \textbf{b} Technologie DoD. Figure issue de Basaran et al. \cite{basaran2013nonstandard}.}
+\label{CIJ_DoD_Basaran}
+\end{center}
+\end{figure}
+
+Les avantages des technologies d'impression par jet d'encre leur permettent de se développer très rapidement.  La précision de l'impression n'étant limitée que par la taille de la goutte ou du jet généré, et grâce à la compréhension récente des phénomènes micro- et nano-fluidiques, il est possible aujourd'hui de déposer des gouttes à la précision du micromètre. De ce fait, les méthodes d'impression par jet d'encre ouvrent la voie à de nouvelles gammes d'applications industrielles dans des domaines particulièrement variés (voir figure \ref{applications}).  A titre d'exemples, on peut citer la manufacture de dispositifs électroniques \cite{levi2001new} ou optiques \cite{sun1997solution}, ou encore la déposition de particules métalliques sur des surfaces \cite{lee2008drop}. D'autre part, les avancées constantes dans le domaine de la physique des polymères permettent maintenant l'impression de matériaux biologiques comme des tissus organiques, des brins d'ADN ou des cellules vivantes \cite{roth2004inkjet,tekin2008inkjet}. Enfin, les techniques d'impression par jet d'encre contribuent directement au développement et à la popularisation des méthodes d'impression 3D \cite{leyden2003selective}, aujourd'hui au centre de l'actualité. 
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=6cm]{Figures/Chapitre1/medicalApplications.png}
+\includegraphics[width=6cm]{Figures/Chapitre1/electronicsApplications.png}
+\end{center}
+\caption{Applications commerciales des méthodes d'impression jet d'encre. A gauche : échantillons de micro-gouttes aux propriétés biologiques particulières pour le milieux médical. A droite : déposition d'encre conductrice pour la fabrication de micro-circuits intégrés. Ces illustrations sont extraites de la revue d'Eggers et Villermaux \cite{eggers2008physics}.}
+\label{applications}
+\end{figure}
+
+Le domaine de l'impression a donc fait l'objet d'une attention particulière depuis une cinquantaine d'année via le développement des technologies jet d'encre. En conséquence, les applications industrielles qui en découlent dépassent largement le cadre de la simple reprographie \cite{de2004inkjet}. \\
+
+Tout en étant des techniques d'impression à jet d'encre, les méthodes d'impression par jet continu et goutte à la demande sont très différentes voire antagonistes en termes d'avantages et d'inconvénients, ce qui ne les destine pas aux mêmes applications. Les travaux de cette thèse ont été axés sur la méthode de jet continu (CIJ). L'écoulement dans le système est généré par une pompe imposant un gradient de pression entre l'entrée et la sortie du circuit hydraulique. Le jet d'encre est ensuite généré en sortie du circuit par une buse micrométrique. Afin de provoquer la brisure, une stimulation est appliquée au moyen d'un actionneur piézoélectrique localisé en amont de la buse. Cette stimulation a pour objectif de déclencher un phénomène d'instabilité de Rayleigh-Plateau, détaillé dans la section \ref{chap3}. Le contrôle de la fréquence et de l'amplitude de la stimulation permettent à l'opérateur de maitriser avec précision la brisure du jet d'encre en train de gouttes. 
+
+La trajectoire des gouttes est contrôlée en deux étapes. Tout d'abord, les gouttes passent entre des électrodes de charge qui leur attribuent une charge électrique individuelle. Ensuite, un plateau de déflexion impose un champ électrique constant déviant les gouttes en fonction de leur charge. Les gouttes non chargées et donc non déviées sont recyclées via une gouttière pour être à nouveau éjectées par la suite. 
+
+Comme on peut s'en douter, l'analyse de l'ensemble du processus d'impression fait appel à divers domaines de la physique et de la chimie. En particulier, ce problème multiphysique intègre des notions de mécanique des structures, d'électrostatique, ou encore de rhéologie. La majorité de ce travail de thèse a été axée sur le problème de mécanique des fluides que constituent les phases d'éjection puis de brisure du jet d'encre.\\
+
+Si les imprimantes CIJ commercialisées à ce jour ont un mode de fonctionnement efficace et robuste, la recherche d'amélioration et de diversification n'est pas pour autant délaissée. En effet, chaque tête d'impression est en général destinée à une gamme d'encre en particulier, laquelle est bien souvent déterminée de façon empirique. De ce fait, la détermination de la correspondance entre chaque composition d'encre et chaque géométrie de tête d'impression représente un investissement considérable, qui demande à être optimisé. Pour cela, la compréhension avancée de tous les couplages entre phénomènes hydrodynamiques, physicochimiques et géométriques constitue une étape essentielle. La simulation numérique du problème physique peut être utilisée à cet effet. En outre, elle permet une économie d'énergie et de temps significative en ce qui concerne la synthèse des consommables tests.
+
+Ces observations constituent la motivation principale de ce travail de thèse. Nous tenterons de mettre en place la méthode de résolution numérique la plus efficace pour la prédiction de la dynamique de brisure des jets d'encre. Ce travail sera effectué en comparaison constante avec les résultats expérimentaux obtenus par ailleurs. La compréhension des phénomènes physiques en action restera une priorité et permettra d'expliquer les différences de comportement observées pour certaines encres et têtes d'impression. Un accent particulier sera porté sur l'influence des propriétés non newtoniennes des encres et la forme des buses d'éjection. L'objectif final sera d'apporter un outil prédictif versatile permettant d'une part d'optimiser les dispositifs d'impression pré-existants et d'autre part d'amorcer l'élargissement de la gamme de produits vers de nouvelles applications industrielles. 
+
+\subsection{Mécanique des fluides}
+\label{mecaFlu}
+
+L'écoulement dans les systèmes d'impression jet d'encre est régit par les équations de Navier-Stokes \cite{navier1823memoire,stokes1846friction}. La première d'entre elles exprime la conversation de la masse dans le volume de contrôle considéré. En notant $\rho$ la masse volumique du fluide en $kg.m^{-3}$ et $\underline{v}$ le vecteur vitesse dans le fluide en $m.s^{-1}$, cette première équation s'écrit :
+
+\begin{equation}
+\frac{\partial \rho}{\partial t} + \nabla \cdot \rho \underline{v} = 0.
+\label{NSmass1} 
+\end{equation}
+
+Lorsque le fluide est incompressible, l'équation (\ref{NSmass1}) se simplifie sous la forme :
+
+\begin{equation}
+\nabla \cdot \underline{v} = 0.
+\label{NSmass2} 
+\end{equation}
+
+La seconde équation de Navier-Stokes exprime la conservation de la quantité de mouvement par unité de volume $\rho \underline{v}$ en $kg.m^{-2}.s^{-1}$. Elle peut s'obtenir via la seconde loi de Newton en établissant le bilan des forces (\ref{bilanForces}) qui s'exercent dans un volume de contrôle $V$.
+
+\begin{equation}
+\sum \underline{F} = \frac{d}{dt} \int_{V} \rho \underline{v} dV = \int_S \underline{\underline{\sigma}}  \, \underline{n} dS + \int_V \underline{f} dV.
+\label{bilanForces} 
+\end{equation}
+
+L'ensemble $\underline{F}$ de ces forces se répartit en contraintes surfaciques $\underline{\underline{\sigma}}$ en $Pa$ qui s'appliquent sur le contour $S$ du volume de contrôle $V$ et en forces volumiques $\underline{f}$ en $N.m^{-3}$ qui s'appliquent en chaque point du volume $V$. $\underline{n}$ représente le vecteur normal sortant en chaque élément $dS$ de la surface $S$.
+
+Le tenseur des contraintes surfaciques $\sigma$ se décompose sous la forme :
+
+\begin{equation}
+\underline{\underline{\sigma}}  = -p \underline{\underline{I}} + \underline{\underline{\tau}},
+\label{tenseurContraintes} 
+\end{equation}
+avec $p$ la contrainte de pression en $Pa$, $\underline{\underline{I}}$ le tenseur identité d'ordre $2$ et $\underline{\underline{\tau}}$ le tenseur des contraintes visqueuses en $Pa$.
+
+La substitution de l'équation (\ref{tenseurContraintes}) dans (\ref{bilanForces}) permet finalement d'obtenir l'équation de Navier-Stokes de conservation de la quantité de mouvement :
+
+\begin{equation}
+\rho \left( \frac{\partial \underline{v} }{\partial t} + \underline{v}.\underline{\nabla} \, \underline{v} \right) = - \underline{\nabla} p + \underline{\nabla} \, \underline{\underline{\tau}} + \underline{f}.
+\label{NSmomentum1} 
+\end{equation}
+
+Pour un fluide newtonien, le tenseur des contraintes visqueuses $\underline{\underline{\tau}}$ s'exprime selon la loi de Newton :
+
+\begin{equation}
+\underline{\underline{\tau}}=\eta(\underline{\underline{\nabla}} \, \underline{v} + \underline{\underline{\nabla}} \, \underline{v}^{T}) + \zeta(\underline{\nabla} \cdot \underline{v})\underline{\underline{I}},
+\label{newton} 
+\end{equation}
+avec $\eta$ et $\zeta$ respectivement le premier et le second coefficient de la viscosité dynamique en $Pa.s$. On note communément $\underline{\underline{D}}=\frac{1}{2} (\underline{\underline{\nabla}} \, \underline{v} + \underline{\underline{\nabla}} \, \underline{v}^{T})$ le tenseur taux de déformation. 
+
+Pour un fluide incompressible, la loi de Newton se simplifie sous la forme :
+
+\begin{equation}
+\underline{\underline{\tau}}=2 \eta\underline{\underline{D}}.
+\label{newton2} 
+\end{equation}
+
+Les forces de volume dans notre système se réduisent aux forces gravitationnelles, on a donc $\underline{f}=\rho \underline{g}$ avec $\underline{g}$ le vecteur accélération de la gravité en $m.s^{-2}$.
+
+Finalement, nous obtenons donc l'équation de Navier-Stokes de conservation de la quantité de mouvement (\ref{NSmomentum2})  pour un fluide newtonien incompressible :
+
+\begin{equation}
+\rho \left( \frac{\partial \underline{v} }{\partial t} + \underline{v}.\underline{\nabla} \, \underline{v} \right) = - \underline{\nabla} p + \eta\underline{\nabla}^2 \, \underline{v} + \rho\underline{g}.
+\label{NSmomentum2} 
+\end{equation}
+
+La dernière équation de Navier-Stokes concerne la conservation de l'énergie massique $e$ en $J.kg^{-1}$, qui se décompose usuellement sous la forme :
+
+\begin{equation}
+e=\widetilde{u}+ \frac{1}{2} \abs{\underline{v}}^2 + gz,
+\label{NSenergy} 
+\end{equation}
+avec $\widetilde{u}$ l'énergie interne moléculaire, $\frac{1}{2} \abs{\underline{v}}^2$ l'énergie cinétique et $gz$ l'énergie potentielle. L'équation de Navier-Stokes pour l'énergie s'écrit communément sous forme d'équation sur $\widetilde{u}$. Elle a alors pour un fluide incompressible l'expression :
+
+\begin{equation}
+\rho \frac{D \widetilde{u}}{D t} = \underline{\nabla} \cdot (k_\theta \underline{\nabla} T) + \Phi,
+\label{NSenergy} 
+\end{equation}
+avec $k_\theta$ la conductivité thermique du fluide en $W.m^{-1}.K^{-1}$, $T$ sa température en $K$ et $\Phi$ une fonction de dissipation visqueuse qui dépend de la vitesse dans le fluide.
+
+Les équations (\ref{NSmass2}), (\ref{NSmomentum2}), et (\ref{NSenergy}) constituent un système de cinq équations : une pour la conservation de la masse, trois pour la conservation de la quantité de mouvement (une pour chaque direction) et une pour la conservation de l'énergie. Le nombre d'inconnues est de sept : la masse volumique $\rho$, les trois composantes de la vitesse $\underline{v}$, la pression $p$, la température $T$ et l'énergie interne $\widetilde{u}$. Pour fermer le système, on ajoute donc deux équations d'état sur $\rho=\rho(p,T)$ et $\widetilde{u}=\widetilde{u}(p,T)$, en faisant un système de sept équations à sept inconnues.
+
+A ce jour, la solution analytique directe du problème complet de Navier-Stokes n'a pas été déterminée et sa recherche constitue un des sept problèmes du prix du millénaire. Devant cette difficulté, l'élaboration de méthodes numériques permettant la résolution des équations discrétisées est devenu un domaine d'étude particulièrement développé. Le mode de fonctionnement de telles méthodes et la description de celles employées dans ce travail de thèse seront détaillés dans la section \ref{methodesNum}. \\
+
+Dans tout le reste de ce manuscrit, le tenseur des contraintes totales $\underline{\underline{\sigma}}$ ne sera plus abordé. Le symbole $\sigma$ sera alors utilisé pour désigner la tension de surface. \\
+
+Le problème étudié fait intervenir les dynamiques d'écoulement de deux fluides : l'air et l'encre. Ces derniers sont séparée par une interface soumise à une tension de surface. Cette force surfacique caractérisée par un coefficient de tension de surface $\sigma$ en $N/m$ décrit le caractère asymétrique des interactions entre les molécules fluides se trouvant au niveau de l'interface et les autres. Elle résulte en un saut de pression à l'interface dont la valeur est donnée par la loi de Laplace :
+
+\begin{equation}
+\Delta p = \sigma \, \underline{\nabla} \cdot \underline{n} = \sigma \left( \frac{1}{R_1} + \frac{1}{R_2} \right),
+\label{laplace} 
+\end{equation}
+avec $\Delta p$ le saut de pression à l'interface, $\underline{n}$ la normale à l'interface et $R_1$ et $R_2$ les rayons de courbure de l'interface.
+
+Comme on le décrira dans la section \ref{chap3}, le phénomène d'instabilité capillaire est piloté par les forces tension de surface. En conséquence, la compréhension du comportement dynamique de l'interface est primordiale. Nous aborderons dans la section \ref{methodesNum} le fonctionnement des outils numériques nous permettant de simuler de telles dynamiques.
+
+Avant cela, il est important de préciser que le coefficient de tension de surface $\sigma$ n'a pas forcément une valeur constante dans l'espace et dans le temps. En effet, un liquide peut être composé de molécules dites surfactantes, c'est à dire ayant une influence sur la valeur de la tension de surface entre ce liquide et l'air. Lorsque c'est le cas, au moment de la formation de l'interface, ces molécules migrent depuis l'intérieur du fluide vers l'interface. Ce phénomène de migration peut prendre plus ou moins de temps suivant la concentration et la nature des surfactants ou du solvant. Pendant ce laps de temps, la tension de surface du fluide varie entre celle de solvant et celle de l'interface saturé en surfactant. On parle alors de tension de surface dynamique et non plus statique. \\
+
+\section{L'instabilité capillaire}
+\label{chap3}
+
+L'instabilité capillaire joue un rôle crucial dans le fonctionnement des dispositifs d'impression CIJ en assurant la formation des gouttes. Cette section a pour objectif d'établir un état de l'art concernant la description physique du phénomène. La majorité des résultats présentés ci-dessous peuvent être retrouvés dans les excellentes revues de Eggers et Villermaux \cite{eggers2008physics}, Bogy \cite{bogy1979drop}, McCarthy et Molloy \cite{mccarthy1974review} et Lin et Reitz \cite{lin1998drop}. 
+
+\subsection{Nombres adimensionnels}
+
+Comme son nom l'indique, le phénomène d'instabilité capillaire est piloté par la tension de surface. Néanmoins, il est également influencé par l'inertie, les efforts visqueux et la gravité. Pour des écoulements de fluide, afin de comparer l'influence de l'inertie sur les contraintes visqueuses, on utilise habituellement le nombre de Reynolds (Re): 
+
+\begin{equation}
+Re=\frac{\rho v R}{\eta},
+\label{Re} 
+\end{equation}
+avec $R$ et $v$ respectivement une longueur et une vitesse caractéristique de l'écoulement. Pour le cas de l'étude de la brisure des jets, $R$ aura pour valeur celle du rayon du jet non perturbé $R_0$. Pour des problèmes d'hydraulique, on utilisera plutôt le diamètre de la conduite $d$.
+
+Le nombre de Weber (We) permet de comparer l'influence de l'inertie sur la tension de surface $\sigma$ :
+
+\begin{equation}
+We=\frac{\rho v^2 R}{\sigma}.
+\label{We} 
+\end{equation}
+
+Dans le cadre des problèmes liés à l'instabilité de Rayleigh-Plateau, il peut être question de comparer le comportement de brisure d'un fluide par rapport à un autre. On utilise alors un nombre ne tenant pas compte des effets inertiels, le nombre d'Ohnesorgue, fonction des nombres de Reynolds et de Weber :
+
+\begin{equation}
+Oh=\frac{\sqrt{We}}{Re}=\frac{\eta}{\sqrt{\sigma \rho R}}.
+\label{Oh} 
+\end{equation}
+
+Enfin, l'influence de la gravité sur la dynamique du jet peut être mise en évidence en utilisant le nombre de Froude. Ce nombre adimensionnel est égal au rapport de l'énergie cinétique du système sur l'énergie potentielle gravitationnelle :
+
+\begin{equation}
+Fr=\frac{v^2}{gR}.
+\label{Fr} 
+\end{equation}
+
+L'instabilité de Rayleigh-Plateau étant une instabilité capillaire, on peut vouloir comparer l'effet de la gravité sur la tension de surface du jet, on utilisera alors le nombre de Bond :
+
+\begin{equation}
+Bo=\frac{\rho g R^2}{\sigma}.
+\label{Bo} 
+\end{equation}
+
+\subsection{Analyses linéaires de l'instabilité}
+
+Au début du XIX\up{ième} siècle, les problèmes d'écoulement à surface libre prennent un essor considérable via les travaux de Young \cite{young1805essay} et Laplace \cite{laplace1806traite}. Ces derniers établissent la relation entre force de tension de surface et courbure de l'interface, en décrivant la contribution des courbures radiale et axiale (voir eq. \ref{laplace}). Quelques temps après ces observations, les premiers travaux expérimentaux sur la brisure des jets sont exécutés par Savart \cite{savart1833memoire}, qui observe qu'un jet de fluide finit toujours par se briser de façon naturelle, sans excitation extérieure. Cette brisure naturelle s'explique en réalité par l'apparition et l'amplification de petites perturbations sur la surface du jet lors de son passage dans l'air. En se basant sur les travaux de Savart, Plateau \cite{plateau1849recherches} observe expérimentalement qu'il existe une longueur d'onde critique $\lambda_{cr}$ à partir de laquelle les perturbations deviennent instables. Il détermine la valeur de cette longueur d'onde critique d'abord entre $6 R_0$ et $7.2 R_0$ en notant $R_0$ le rayon du jet non perturbé. Quelques années plus tard, il précise ses  résultats et affirme que : $\lambda_{cr}=2 \pi R_0 \simeq 6.28 R_0$.
+
+\subsubsection{Analyses de Rayleigh et améliorations}
+
+En $1878$ et $1879$, Lord Rayleigh \cite{strutt1878instability,rayleigh1879capillary} propose la première théorie mathématique décrivant la brisure d'un cylindre statique de fluide parfait dans le vide soumis à une faible variation de rayon $\epsilon_0$. Pour cela, il considère que la surface du cylindre à un instant $t$ est de la forme :
+
+\begin{equation}
+  r(z,t)=R_0 + \epsilon_0 \, e^{(qt - ikz)},
+  \label{jetRadiustemporal}
+\end{equation}
+avec $R_0$ le rayon du cylindre non perturbé, $z$ la coordonnée axiale, $q$ le taux d'accroissement de l'instabilité et $x=kR_0$ le nombre d'onde adimensionnel qui vérifie :
+
+\begin{equation}
+  x=\frac{2 \pi R_0}{\lambda},
+  \label{x}
+\end{equation}
+avec $\lambda$ la longueur d'onde de la perturbation. Ensuite, il calcule l'énergie cinétique par unité de longueur associée à la surface perturbée, l'associe à l'énergie potentielle du jet et en déduit la relation de dispersion :
+
+\begin{equation}
+  (q \tau_c)^{2}= \frac{I_{1}(x)}{I_{2}(x)} \, x(1-x^{2}),
+  \label{dispersionRayleigh}
+\end{equation}
+
+avec $I_0(x)$ et $I_1(x)$ les fonctions de Bessel modifiées de première espèce et $\tau_c$ le temps caractéristique de l'instabilité capillaire ou temps de Rayleigh qui vérifie : \\
+
+\begin{equation}
+  \tau_c = \sqrt{\frac{\rho R_{0}^{3}}{\sigma}}.
+  \label{rayleighTime}
+\end{equation}
+
+La figure \ref{dispersionCurve} présente la courbe représentative de l'équation (\ref{dispersionRayleigh}) comparée à des mesures expérimentales \cite{donnelly1966experiments,goedde1970experiments}. On remarque bien l'absence d'instabilité pour $x>1$ soit $\lambda<2 \pi R_0$, ce qui confirme l'hypothèse formulée par Plateau.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=0.34]{Figures/Chapitre3/rayleighDispersion.png}
+\caption{Courbe représentative de l'équation de dispersion (\ref{dispersionRayleigh}) tirée de la publication de Lafrance \cite{lafrance1975nonlinear}. L'abscisse correspond au nombre d'onde adimensionnel $x$, l'ordonnée au taux d'accroissement adimensionnel $-(iq)\tau_c$. $\Box$ : mesures de Donnelly et Glaberson \cite{donnelly1966experiments}. $\triangle$ : mesures de Goedde et Yuen \cite{goedde1970experiments}. }
+\label{dispersionCurve}
+\end{center}
+\end{figure}
+
+On observe également que la courbe \ref{dispersionCurve} présente un maximum, il existe donc une longueur d'onde optimale pour la croissance de l'instabilité.
+Après différenciation de (\ref{dispersionRayleigh}), on peut calculer le taux d'accroissement maximal $q_{opt}$ :
+
+\begin{equation}
+ q_{opt}=0.97 \sqrt{\frac{\sigma}{8 \rho R_{0}^{3}}},
+  \label{optimalGrowthRate}
+\end{equation}
+qui correspond à une longueur d'onde optimale :\\
+
+\begin{equation}
+  \lambda_{opt}=4.508 \times 2R_0.
+  \label{optimalWaveLength}
+\end{equation}
+
+Quelques années plus tard, Rayleigh étudie la stabilité d'un cylindre de fluide visqueux dans un gaz non visqueux \cite{rayleigh1892xvi} et d'un cylindre de gaz non visqueux dans un fluide non visqueux \cite{rayleigh1892xix}. Il compare ses études analytiques à des expériences sur la brisure de jets visqueux dans un gaz, représentées sur la figure \ref{jetRayleigh}.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=0.34]{Figures/Chapitre3/rayleigh1.png}
+\includegraphics[scale=0.34]{Figures/Chapitre3/rayleigh2.png}
+\caption{Brisure de jet d'eau dans l'air observée par Lord Rayleigh (1891) \cite{rayleigh1892xvi}.}
+\label{jetRayleigh}
+\end{center}
+\end{figure}
+
+Il observe que la viscosité d'un fluide a tendance à ralentir la croissance de l'instabilité capillaire. \\
+
+Par la suite, Tomotika \cite{tomotika1935instability} étudie l'influence du ratio de viscosité du fluide éjecté sur celle du fluide ambiant, Chandrasekhar \cite{chandrasekhar2013hydrodynamic} quant à lui prend en compte la masse volumique du fluide éjectée. L'équation de dispersion ainsi obtenue, communément utilisée de nos jours, est :
+
+\begin{equation}
+  (-i q) \tau_c = \sqrt{\frac{1}{2}(x^{2}-x^{4}) + \frac{9}{4}Oh^{2}x^{4}}-\frac{3}{2}Oh x^{2},
+  \label{dispersionViscous}
+\end{equation}
+avec $Oh$ le nombre d'Ohnesorgue quantifiant l'influence de la viscosité sur celle de la tension de surface :
+
+\begin{equation}
+  Oh=\frac{\eta}{\sqrt{\rho \sigma R_0}}.
+  \label{Oh2}
+\end{equation}
+
+La courbe \ref{dispersionOh} représentative de l'équation (\ref{dispersionViscous}) montre que plus la viscosité est importante devant la tension de surface, plus le taux d'instabilité et la longueur d'onde de brisure optimale sont réduits. La viscosité a donc un effet dissipateur sur le phénomène d'instabilité, comme l'avait observé Lord Rayleigh.
+ 
+\begin{figure}[h]
+  \centering  
+     \def\svgwidth{8cm}  
+    \import{}{Figures/Chapitre3/dispersionViscousCurve.eps_tex}
+    \vspace{0.5cm}
+\caption{Courbe représentative de l'équation (\ref{dispersionViscous}) pour $Oh=0.01, \, 0.2, \, 1, \, 5, \, 20$. En abscisse le nombre d'onde adimensionné $x$, en ordonnée en taux d'accroissement adimensionné $-(iq)\tau_c$.}
+\label{dispersionOh}
+\end{figure}
+
+En 1931, Weber \cite{weber1931zerfall} prend en compte l'influence de la masse volumique du fluide ambiant $\rho_a$, i.e. des effets aérodynamiques sur le développement de l'instabilité. Il propose une nouvelle équation de dispersion :
+
+\begin{equation}
+  q^2 - iq \frac{3 \eta x^2}{\rho R_{0}^2}=\frac{\sigma}{2 \rho R_{0}^2}x^{2}(1-x^{2})+\frac{v \rho_a K_{0}(x)}{2 \rho R_{0}^{2} K_{1}(x)} x^3,
+  \label{weberDispersion}
+\end{equation}
+avec $K_{0}$ et $K_{1}$ les fonctions de Bessel modifiées de seconde espèce d'ordre $1$ et $2$. Cette relation est invalidée expérimentalement puis corrigée par Sterling et Sleicher \cite{sterling1975instability}. 
+
+Lorsque la couche limite entre le fluide éjecté et le fluide environnant est très fine, i.e. lorsque le gradient de vitesse s'opère quasi-instantanément, la relation utilisée en réalité pour relater de l'influence des effets aérodynamiques sur la brisure est donnée dans la revue d'Eggers et Villermaux \cite{eggers2008physics} :
+
+\begin{equation}
+  (q-kv)^2 + \frac{\rho_a}{\rho}q^2 \frac{I_1 (x) K_0 (x)}{I_0 (x) K_1 (x)} = - \frac{1}{\tau_{c}^2}x(1-x^2)\frac{I_1 (x)}{I_0 (x)}.
+  \label{aeroDispersion}
+\end{equation}
+
+Cette équation apporte un nouveau résultat significatif : le jet est instable pour $x < We_a = \frac{\rho_a v}{\sigma}$, pour des valeurs de $We_a$ élevé, la gamme de longueurs d'onde de perturbations déstabilitantes est donc plus large. De plus, le taux d'accroissement maximal augmente avec $We_a$. Les effets aérodynamiques ont donc tendance à déstabiliser le jet, bien que l'épaisseur de la couche limite de cisaillement entre l'air et le fluide joue un rôle modérateur.
+
+\subsubsection{Développement spatial de l'instabilité}
+
+La théorie de Rayleigh ainsi que ses extensions aux fluides réels décrivent le comportement d'instabilités évoluant de façon uniforme dans l'espace. En réalité, dans le cadre de la physique des jets, la perturbation est appliquée dans la buse d'éjection et elle croit le long du jet, convectée par la vitesse du jet $v$. \\
+
+On parle d'analyse spatio-temporelle du phénomène d'instabilité pour désigner l'étude d'une perturbation évoluant à la fois dans le temps et dans l'espace. La première étude du genre est effectuée par Keller, Rubinow et Tu \cite{keller1973spatial} pour le cas d'un fluide parfait et par Leib et Goldstein \cite{leib1986convective} dans le cas général. 
+
+Comme dans l'analyse temporelle, la solution $r(z,t)$ est de la forme (\ref{jetRadiustemporal}) exceptée que $x$ est maintenant une variable complexe avec une partie réelle associée à la longueur d'onde et une partie imaginaire correspondant suivant son signe à l'accroissement ou à l'atténuation de la perturbation dans la direction axiale. Keller et al. dérivent sur un domaine infini une nouvelle équation de dispersion :
+
+\begin{equation}
+We (q\tau_c-x)^2 = \frac{I_{1}(x)}{I_{0}(x)} \, x(1-x^{2}),
+\label{keller} 
+\end{equation}
+et en calculent les racines pour différentes valeurs du nombre de Weber :
+
+\begin{equation}
+We=\frac{v^2}{v_{c}^2}=\frac{\rho v^2 R_0}{\sigma},
+\label{We} 
+\end{equation}
+avec $v_c$ la vitesse capillaire telle que :
+
+\begin{equation}
+v_c=\sqrt{\frac{\sigma}{2 \rho R_0}}.
+\label{vc} 
+\end{equation}
+
+Ils obtiennent un résultat particulièrement intéressant : lorsque $We$ est élevé, et donc lorsque la vitesse du jet est importante devant la vitesse capillaire, l'analyse spatio-temporelle donne les mêmes résultats que l'analyse temporelle de Rayleigh. Keller et al. remarquent que l'équation (\ref{keller}) a une infinité de racines qui ne correspondent pas toutes aux solutions de Rayleigh. Pour comprendre à quoi correspondent ces solutions, Leib et Goldstein \cite{leib1986generation} considèrent non plus la solution dans un espace infini mais dans un espace semi-infini en appliquant des conditions aux limites au niveau de la buse d'éjection. Ces conditions aux limites sont l'invariance du rayon du jet ainsi qu'une variation harmonique de la vitesse à $z=0$. Les deux auteurs limitent donc les racines de l'équation de dispersion et mettent en évidence la capacité du jet à être \textit{absolument instable} en dessous d'un nombre de Weber critique. Dans ce cas de figure qui s'oppose aux jets \textit{convectivement instables}, la croissance de n'importe quelle perturbation est illimitée en tout point du jet. Dans le même article, ils mettent également en évidence l'influence sur l'instabilité d'une condition aux limite en vitesse parabolique de type profil de Hagen-Poiseuille à la place de l'écoulement bouchon habituellement considéré. Ils sont les premiers à considérer un profil de sortie de buse non plat et ce travail de thèse apportera une attention particulière au sujet de ces considérations.
+
+La même année, les deux auteurs étudient le cas de fluides visqueux \cite{leib1986convective} en soulignant l'influence du nombre de Reynolds sur la valeur du nombre de Weber critique séparant l'instabilité absolue et convectée. Ils observent également pour ces fluides que les instabilités temporelles et spatio-temporelles sont indiscernables lorsque le nombre de Weber est suffisamment grand.
+
+Habituellement, on considère que l'analyse linéaire de Rayleigh est valide pour $We > 2\sqrt{2}$ \cite{lopez1998comportement}. Dans le cadre des dispositifs CIJ, la vitesse du jet est importante et cette condition sera toujours vérifiée.
+
+Lorsque le nombre de Weber augmente de façon trop significative, le jet quitte le régime de Rayleigh et on parle alors de \textit{wind induced instability} \cite{gordillo2005aerodynamic}. Ce régime dominé par les interactions aérodynamiques entre le jet et le gaz environnant fait apparaitre des formes de brisures irrégulière et la symétrie axiale n'est plus respectée \cite{reitz1982mechanism}. Dans le cas des dispositifs CIJ, ces cas de figure ne seront pas rencontrés et ne sont donc pas développés d'avantage.
+
+\subsection{Analyses non linéaires de l'instabilité}
+
+L'essentiel des résultats qui suivent peuvent etre retrouvés et sont détaillés dans la revue de J.Eggers \cite{eggers1997nonlinear}.
+
+\subsubsection{Observations expérimentales}
+
+Toutes les analyses présentées précédemment ont la particularité d'avoir été effectuées à l'ordre $1$. Or, comme nous allons le développer, les analyses linéaires ne parviennent pas à décrire dans son intégralité la dynamique d'instabilité et de brisure des jets. \\
+
+Les premières expériences mettant en évidence les effets non linéaires dans le processus d'instabilité capillaire sont effectuées par Goedde et Yuen \cite{goedde1970experiments} en $1970$. Ils observent la présence de gouttes secondaires entre les gouttes principales, appelées \textit{satellites}. Ils remarquent également, comme Ruthland et Jameson \cite{rutland1971non} un an plus tard, que la taille du satellite augmente avec la longueur d'onde.
+
+Par la suite, Pimbley et Lee \cite{pimbley1977satellite} étudient la dynamique des satellites en fonction de la fréquence et de l'amplitude de perturbation du jet. Ils rassemblent leurs résultats sous la forme d'une \textit{carte de la dynamique des satellites} \ref{PimbleyLeeMap}. Ils mettent ainsi en évidence la faculté qu'ont les filaments entre les gouttes de se briser au niveau amont, aval, ou simultanément des deux cotés. Ces trois comportements de brisure correspondent à trois dynamiques de satellite distinctes, respectivement lent, rapide ou infini. Un satellite lent (respectivement rapide), a une vitesse inférieure (respectivement supérieure) au train de goutte, il finit donc par rejoindre la goutte qui le précède (respectivement succède). Lorsqu'il est non nul, le temps entre les brisures amont et aval est appelé `temps d'interaction du satellite'. Plus ce temps est important, plus la différence de vitesse entre goutte est satellite est importante, et plus ce dernier rejoint rapidement l'une des deux gouttes. Un satellite infini a un temps d'interaction nul et la même vitesse que les gouttes qui l'entourent, il reste donc à égale distance de ces dernières tout au long de sa course.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=0.3]{Figures/Chapitre3/pimbleyLeeMap.png}
+\caption{Carte de la dynamique des satellites par Pimbley et Lee \cite{pimbley1977satellite}. En abscisse la longueur d'onde adimentionnée $\lambda / d$ avec $d$ le diamètre du jet. En ordonnée le temps de brisure $t_b$ en $\mu s$.}
+\label{PimbleyLeeMap}
+\end{center}
+\end{figure}
+
+A fréquence de stimulation et donc à longueur d'onde constante, le temps de brisure est modifié en faisant varier l'amplitude de stimulation. La figure \ref{PimbleyLeeMap} présente donc un second résultat essentiel : il est possible de contrôler la dynamique des satellites en modulant l'amplitude de stimulation.
+
+Chaudhary \cite{chaudhary1980nonlinear2,chaudhary1980nonlinear3} confirme les résultats de Pimbley et Lee et ajoute qu'il est également possible de contrôler la dynamique des satellites en ajoutant des harmoniques de rang supérieur au signal de stimulation.
+
+\subsubsection{Études analytiques}
+
+Les analyses temporelles sur le sujet sont effectuées par différents auteurs utilisant différentes méthodes de résolution \cite{wang1968finite,yuen1968non,nayfeh1970nonlinear,lafrance1975nonlinear,chaudhary1980nonlinear1}. La plupart de ces analyses permettent de retrouver le nombre d'onde de coupure de l'instabilité $x=1$ à partir duquel le jet devient stable. Le taux d'accroissement issus des analyses non linéaires de Lafrance \cite{lafrance1975nonlinear} et Yuen \cite{yuen1968non} est par la suite vérifié par les expériences de Ruthland et Jameson \cite{rutland1971non}. En $1976$, Taub \cite{taub1976investigation} récupère expérimentalement les signaux correspondant aux rayons des jets perturbés et en trace les spectres (voir figure \ref{taubSpectrum}). Il remarque qu'à mesure que l'on approche de la brisure ($z_{OE}$ sur la figure \ref{taubSpectrum}), l'amplitude de chaque harmonique augmente d'autant plus vite que son degrés est important. Les effets non linéaires deviennent donc de plus en plus prédominants à mesure que le jet avance.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=0.3]{Figures/Chapitre3/taubSpectrum.png}
+\caption{Amplitudes des quatre premières harmoniques calculées par Taub \cite{taub1976investigation}. $K$ est le nombre d'onde adimentionnel, $\eta_0$ la perturbation initiale relative et $F$ la fréquence de stimulation fondamentale.}
+\label{taubSpectrum}
+\end{center}
+\end{figure}
+
+En outre, Taub reconstruit avec succès la forme de son jet en introduisant les amplitudes des harmoniques déterminées expérimentalement dans l'analyse \cite{yuen1968non}, validant ainsi la démarche analytique de Yuen.
+
+Bien plus tard, Ashgriz et Mashayek \cite{ashgriz1995temporal} vérifient numériquement les différentes théories analytiques via la méthode des éléments finis de Galerkin. Ils mettent en évidence les conditions d'apparition des satellites en fonction du nombre de Reynolds, de l'amplitude et de la fréquence de stimulation. 
+En outre, ils comparent les taux d'accroissement des perturbations entre leurs résultats non linéaires et la théorie linéaire. Enfin, ils observent la croissance des harmoniques de rang supérieur pour les jets instables et stables.\\
+
+En conclusion, la théorie initiale de Rayleigh se montre particulièrement prédictive dans de nombreux cas d'étude malgré la linéarité, l'absence de phénomènes visqueux et l'uniformité spatiale qu'elle suppose. Les améliorations successives apportées à cette analyse peuvent être vues comme des options qui viennent ou non enrichir le modèle mathématique initial en fonction des valeurs des nombres adimensionnels régissant l'écoulement.
+
+Les effets non linéaires voient quant à eux leur influence augmenter lorsque le jet approche de la brisure. Leur prise en compte est indispensable pour décrire le comportement et la dynamique des satellites. Cette dynamique est un sujet qui nous concerne particulièrement puisque les satellites sont une source de nuisance dans les dispositifs CIJ. Mieux comprendre leurs mécanismes de génération permettrait donc de limiter leur présence.
+
+\subsection{Théories mono-dimensionnelles}
+
+Les jets observés dans les cas d'impression à jet continu ont la faculté d'atteindre des longueurs $l$ très grandes devant leur rayon : $l \gg R_0$. Cette observation justifie dans de nombreux cas l'utilisation de la théorie de la lubrification \cite{reynolds1886theory} pour simplifier la résolution du problème mathématique. Cette approche s'applique lorsque l'écoulement présente une direction privilégiée et consiste à exprimer les variables dans la direction transverse de façon simple afin de réduire le problème à une dimension. 
+
+En $1974$, Lee \cite{lee1974drop} utilise cette approche pour dériver depuis les équations de Navier-Stokes un système d'équations mono-dimensionnelles simplifiées dans le cas d'un fluide parfait :
+
+\begin{equation}
+  \frac{\partial v}{\partial t} + v\frac{\partial v}{\partial z} = -\frac{1}{\rho} \frac{\partial p}{\partial z},
+\label{NSmonoLee1} 
+\end{equation}  
+
+\begin{equation}  
+  \frac{\partial r}{\partial t} + v \frac{\partial r}{\partial z}=- \frac{r}{2} \frac{\partial v}{\partial z},
+\label{NSmonoLee2} 
+\end{equation}
+avec $p=\sigma \kappa = \sigma / r$ la contribution de pression apportée par la courbure moyenne du jet. 
+
+En considérant une solution $r(z,t)$ sous la forme (\ref{jetRadiustemporal}), l'analyse de stabilité linéaire de ce système ménée par Lee aboutit à une équation de dispersion :
+
+\begin{equation}
+(q \tau_c)^2 = - \frac{x^2 (1-x^2)}{2}.
+\label{LeeDispersion} 
+\end{equation}
+
+L'équation (\ref{LeeDispersion}) permet une résolution mathématique bien plus aisée que l'équation (\ref{dispersionRayleigh}) de Rayleigh du fait de l'absence de fonctions de Bessel. Dans le même article, il étend son analyse au cas non linéaire et calcule les volumes des gouttes principales par rapport à celui des satellites. Si les résultats qualitatifs de Lee sur la brisure satellitaire sont en accords avec ceux de Yuen \cite{yuen1968non}, Lafrance \cite{lafrance1975nonlinear} et Ruthland et Jameson \cite{rutland1971non}, les résultats quantitatifs sur les ratios de volume entre goutte et satellite divergent. Par la suite, Pimbley et Lee \cite{pimbley1977satellite} utilisent également une analyse mono-dimensionnelle et mettent en évidence que le satellite ne se forme pas sur toute la plage d'instabilité mais uniquement pour $\lambda/2R_0 > 5.4$. \\
+
+Pimbley \cite{pimbley1976drop} étend la théorie linéaire de Lee pour une analyse spatio-temporelle et obtient l'équation de dispersion :
+
+\begin{equation}
+We(q \tau_c - x)^2 = - \frac{x^2 (1-x^2)}{2}.
+\label{PimbleyDispersion} 
+\end{equation}
+
+Il étudie le problème dans un domaine semi-infini et met en évidence des racines similaires à celles de Leib et Goldstein \cite{leib1986generation}. Néanmoins, il ne parvient pas à retrouver la condition d'instabilité absolue à nombre de Weber faible.\\
+
+De son coté, Green \cite{green1976non} utilise une approche analytique différente mais toujours mono-dimensionnelle pour dériver les équations de Cosserat pour un cylindre de fluide visqueux. A partir de ces équations, Bogy \cite{bogy1978use} étudie la stabilité temporelle d'un jet à une dimension et obtient l'équation de dispersion pour un fluide parfait :
+
+\begin{equation}
+  (q \tau_c)^2 = - \frac{ 4x(1-x^2)}{8+x^2}.
+\label{CosseratTemporalDispersion} 
+\end{equation}
+
+Cette équation diffère légèrement de l'équation de Lee (\ref{LeeDispersion}) via l'apparition d'un terme $x^2$ au dénominateur du membre de droite, mais elle permet de retrouver les résultats de Rayleigh à moins de $0.01 \, \%$ près. Dans la même étude, Bogy étend son cas à l'analyse spatio-temporelle de l'instabilité et propose l'équation de dispersion :
+
+\begin{equation}
+  We(q \tau_c - x)^2 = - \frac{ 4x(1-x^2)}{8+x^2},
+\label{CosseratSpatialDispersion} 
+\end{equation}
+en accord avec les résultats de Keller et al \cite{keller1973spatial} sur l'étude à trois dimensions. Comme l'étude de Pimbley \cite{pimbley1976drop}, ce travail est effectué dans un domaine semi-infini avec conditions aux limites au niveau de la buse mais ne parvient pas à retrouver l'instabilité absolue à faible nombre de Weber. 
+
+Enfin, Bogy effectue une étude à l'ordre $2$ puis $3$ \cite{bogy1979break} et finit par obtenir des résultats similaires à Pimbley et Lee \cite{pimbley1977satellite} concernant la dynamique de brisure des satellites.
+
+L'extension de la méthode de Lee dérivée du problème de Navier-Stokes pour un fluide visqueux n'est traitée que $20$ ans plus tard par Eggers et Dupont \cite{eggers1994drop,garcia1994one} en introduisant dans l'équation (\ref{NSmonoLee1}) la contribution visqueuse du fluide :
+
+\begin{equation}
+  \frac{\partial v}{\partial t} + v\frac{\partial v}{\partial z} = -\frac{1}{\rho} \frac{\partial p}{\partial z} + 3 \frac{\nu}{r^2} \frac{\partial}{\partial z} \left( r^2 \frac{\partial v}{\partial z}\right) .
+\label{NSmonoEggers} 
+\end{equation}  
+
+Les modèles à une dimensions se montrent très efficaces et particulièrement prédictifs, même pour des cas où l'hypothèse de lubrification ne parait pas évidente à justifier. En effet, la forme et la taille des gouttes, la longueur du filament entre celles-ci, ainsi que le profil au niveau du pincement du filament sont en accord avec les études expérimentales effectuées par ailleurs. En revanche, cette théorie ne permet pas de décrire l'instant de brisure exactement en raison d'une singularité mathématique lorsque $r=0$. Pour palier ce problème, les utilisateurs de la théorie mono-dimensionnelle utilisent généralement dans leurs simulations numériques des extrapolation du phénomène de pincement final en séparant artificiellement les deux gouttes \cite{brenner1997breakdown}. 
+
+Ce phénomène complexe de pincement est étudié en détail par Eggers \cite{eggers1993universal} qui considère que la dernière étape de la brisure est un phénomène auto-similaire. Il parvient ainsi à décrire avec précision les derniers instant avant et après la brisure. \\
+
+Aujourd'hui, la majeure partie des analyses concernant la brisure de jets et la formation de gouttes se font au moyen de théories mono-dimensionnelles, qui simplifient grandement les calculs. Cependant, cette méthode d'analyse ne sera pas utilisée dans ce travail, et nous considèrerons dans toutes nos simulations des géométries 2D axisymmétriques avec deux composantes au champ de vitesse dans l'écoulement. Les raisons de ce choix proviennent d'un des objectifs principaux de cette thèse, qui est de décrire l'influence de l'écoulement dans la buse d'éjection sur la dynamique du jet. En effet, la théorie mono-dimensionnelle impose en condition d'entrée une vitesse axiale constante sans prendre en compte l'intégralité du profil. Or, nous observerons que les composantes radiales ainsi que les phénomènes de relaxation qui l'accompagnent peuvent avoir une influence significative sur la dynamique de brisure du jet.
+
+\section{Résolution numérique}
+\label{methodesNum}
+
+Afin de résoudre le problème de mécanique des fluides posé par les équations (\ref{NSmass2}) et (\ref{NSmomentum2}) et de décrire la dynamique d'instabilité capillaire présentée dans la section \ref{chap3}, nous utiliserons dans ce travail de thèse des logiciels de simulation numérique permettant d'en obtenir des solutions approchées. Ces logiciels sont : COMSOL Multiphysics\textsuperscript{\textregistered}, Gerris et OpenFOAM\textsuperscript{\textregistered}. La machine de calcul utilisée tout au long de ce travail de thèse possède deux processeurs Intel Xeon à six cœurs cadencés à 2.60GHz. \\
+
+Le phénomène de brisure de jet étant piloté par les effets capillaires, la qualité du traitement numérique de l'interface entre le fluide éjecté et l'air est un critère déterminant dans le choix du logiciel à utiliser. D'autre part, les encres utilisées dans les dispositifs d'impression industriels peuvent présenter des comportements non newtoniens. De ce fait, le logiciel choisi pour la modélisation doit proposer des lois de comportement adaptées. Dans la suite, une brève description des capacités et limitations sera effectuée pour les trois logiciels.
+
+\subsubsection{COMSOL Multiphysics\textsuperscript{\textregistered}}
+
+Ce logiciel permet la résolution de problèmes multiphysiques tels que l'électromagnétisme, l'acoustique, ou encore la mécanique des fluides. Il est composé de modules adaptés pour chaque physique étudiée et pouvant interagir entre eux. Il serait donc particulièrement adapté pour l'étude des différents couplages entre dynamique du jet, électrocharge des gouttes, ou encore contact avec le substrat qui interviennent dans le développement d'une imprimante à jet continu. En outre, COMSOL Multiphysics\textsuperscript{\textregistered} présente une interface graphique intuitive le rendant idéal en première approche. \\
+
+La résolution de l'équation de Navier-Stokes (\ref{NSmomentum2}) se fait au moyen de la méthode des éléments finis \cite{dhatt1981presentation}. Le traitement du problème diphasique, quant à lui, est fait via la méthode des courbes de niveau (Level-Set) \cite{osher2006level,sethian1999level}. Celle-ci se base sur l'étude de l'évolution d'une interface $\Gamma$ séparant les deux phases observées. $\Gamma$ est défini mathématiquement comme une courbe de niveau d'une fonction régulière $\phi(x,t)$, de $\mathbb{R}^2 \times \mathbb{R}$ communément appelée \textit{fonction Level Set} :
+
+\begin{equation}
+\Gamma(t)=\{ x \in \mathbb{R}^2 | \phi(x,t)=0 \} .
+\label{Gamma_def} 
+\end{equation}
+
+La localisation des points pour lesquels $\Gamma$ s'annule donne donc la position exacte de l'interface.
+
+On considère ensuite une vitesse de l'interface notée $\underline{v}$ qui va convecter ce dernier selon l'équation (\ref{levelSetEquation}) dite \textit{équation de Level Set}.
+
+\begin{equation}
+\frac{\partial \phi}{\partial t} + \underline{v} \cdot \underline{\nabla} \phi = 0.
+\label{levelSetEquation}
+\end{equation}
+
+Notons $\Omega_1$ et $\Omega_2$ les domaines correspondant à chacun des deux fluides étudiés. La fonction $\phi$ est souvent choisie comme étant la distance signée $D_S$ à l'interface telle que 
+
+\begin{equation}
+D_S(x)=\left\{
+\begin{aligned}
+- min \, | x-x_{\Gamma} |  \quad \forall x_{\Gamma} \in \Gamma \quad \textrm{si} \, x \in \Omega_{1}\\
+min \, | x-x_{\Gamma} | \quad \forall x_{\Gamma} \in \Gamma \quad \textrm{si} \, x \in \Omega_{2}
+\end{aligned}
+\right.
+\label{distanceInterface}
+\end{equation}
+
+Le signe de $\phi(x)$ nous donne donc une information immédiate sur le fluide dans lequel se trouve le point $x$. Enfin, la normale à l'interface est donnée par 
+
+\begin{equation}
+\left. \underline{n}= \frac{\underline{\nabla} \phi }{| \underline{\nabla} \phi |} \right|_{\phi=0} ,
+\label{normaleInterface}
+\end{equation}
+et la courbure moyenne par 
+
+\begin{equation}
+\left. \kappa=\underline{\nabla} \cdot \underline{n}= \underline{\nabla} \cdot \left( \frac{\underline{\nabla} \phi }{| \underline{\nabla} \phi |}\right) \right|_{\phi=0} .
+\label{normaleInterface}
+\end{equation}
+
+Notons $\rho_a$, $\rho_b$ les masses volumiques respectives de deux fluides $a$ et $b$ en écoulement. De la même façon, notons $\eta_a$ et $\eta_b$ leurs viscosités dynamiques. Alors les propriétés dans l'écoulement sont calculées en tous point de la géométrie via la formule :
+
+\begin{equation}
+\left\{
+\begin{aligned}
+\rho (\phi) = \rho_a + (\rho_b - \rho_a) H(\phi) \\
+\eta (\phi) = \eta_a + (\eta_b - \eta_a) H(\phi),
+\end{aligned}
+\right.
+\label{melangeLevelSet}
+\end{equation} 
+avec $H(\phi )$ une fonction de type Heaviside qui vérifie :
+
+\begin{equation}
+H(\phi)=
+\left\lbrace
+\begin{array}{ccc}
+0  & \mbox{si} & \phi < - \epsilon_{int}\\
+\frac{1}{2} \left[ 1 + \frac{\phi}{\epsilon_{int}} + \frac{1}{\pi} \sin(\pi \phi / \epsilon_{int}) \right] & \mbox{si} & | \phi | < \epsilon_{int}\\
+1 & \mbox{si} & \phi > \epsilon_{int},
+\end{array}\right.
+\label{HeavisideLevelSet}
+\end{equation}
+avec $\epsilon_{int}$ l'épaisseur de l'interface, définie par l'utilisateur, qui permet d'adoucir les transitions de propriétés physique d'un fluide à l'autre.\\
+
+Malgré sa facilité d'utilisation et sa capacité à résoudre des problèmes diphasiques avec traitement direct de l'interface, COMSOL Multiphysics\textsuperscript{\textregistered} a le défaut de présenter des temps de calcul particulièrement longs (5 jours pour modéliser la dynamique de jet jusqu'à la brisure sur deux cœurs d'un Intel Xeon E5-2630 avec 60 GB de RAM). De plus, même s'il est possible d'enrichir les modèles existants, la plupart des lois de comportement viscoélastiques ne sont pas nativement implémentées. Enfin, ce logiciel fait l'objet d'une licence industrielle payante. De ce fait, nous avons choisi deux logiciels alternatifs : Gerris pour son traitement de l'interface et sa rapidité de calcul et OpenFoam\textsuperscript{\textregistered} pour le traitement de problèmes viscoélastiques. 
+
+\subsubsection{Gerris}
+
+Le logiciel Gerris a été développé par l'institut Jean Le Rond d'Alembert au sein de l'Université Pierre et Marie Curie par l'équipe de Stephane Popinet \cite{popinet2009accurate}. Il se spécialise dans la résolution de problèmes d'écoulements à surface libre, le rendant naturellement attractif pour notre cas d'étude. \\
+
+La particularité de ce logiciel réside dans l'utilisation d'un solveur multi-niveaux quad/octree \cite{popinet2003gerris}. Comme le présente la figure \ref{quadtree}, le domaine de calcul est alors divisé en carrés (en 2D) ou cubes (en 3D) organisés de façon hiérarchique via une structure de type arbre. Lorsque le maillage dans une zone de l'écoulement a besoin d'être raffiné, les volumes (surfaces en 2D) se divise en conservant la hiérarchie globale. Ce type de représentation permet d'obtenir une excellente résolution de l'interface, ce qui en fait un outil particulièrement efficace pour des écoulements multiphasiques.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=0.3]{Figures/Chapitre1/quadtree.png}
+\caption{Représentation de la discrétisation "quadtree" (à gauche) et la structure arbre correspondante (à droite).}
+\label{quadtree}
+\end{center}
+\end{figure}
+
+Pour la discrétisation des équations aux dérivées partielles, Gerris utilise la méthode des volumes finis \cite{patankar1980numerical,versteeg2007introduction,ferziger2012computational}. La résolution se fait ensuite au moyen d'une méthode de projection qui ne sera pas détaillée mais dont la description peut etre trouvée dans les références \cite{brown2001accurate}, \cite{chorin1969convergence} et \cite{popinet2003gerris}.
+
+L'aspect multiphasique est traité via une méthode Volume Of Fluid (VOF) \cite{hirt1981volume}. Considérons les deux mêmes fluides $a$ et $b$ introduits précédemment. La méthode VOF consiste à considérer un champ scalaire $\alpha$ valant $1$ pour tout point du fluide $a$ et $0$ pour tout point du fluide $b$. La zone de transition entre les fluides, dans laquelle se trouve l'interface, est caractérisé par $\alpha \in ]0,1[$. Le schéma \ref{VOF} présente une distribution quelconque de $\alpha$ autour d'un interface. \\
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=0.36]{Figures/Chapitre1/schemaVOF}
+\caption{Représentation de la distribution de fraction volumique $\alpha$ au voisinage d'un interface dans la méthode VOF.}
+\label{VOF}
+\end{center}
+\end{figure}
+
+Le champ scalaire $\alpha$ représente en fait la fraction de volume occupée par le fluide $a$ dans la cellule de calcul considérée. Cette fraction volumique obéit à une équation de convection diffusion du type :
+
+\begin{equation}
+\frac{\partial \alpha}{\partial t} + \underline{\nabla} \cdot (\underline{v} \, \alpha) = 0,
+\label{eqAlpha} 
+\end{equation}
+avec $\underline{v}= \alpha \underline{v_a} + (1-\alpha)\underline{v_b} $ la vitesse moyenne du fluide dans la cellule considérée et $a$ et $b$ les indices faisant référence aux deux fluides.
+
+Contrairement à la méthode Level-Set, la méthode VOF n'est pas une méthode à capture directe d'interface. Gerris utilise donc une méthode de reconstruction de l'interface \cite{gueyffier1999volume,scardovelli2000analytical} basée sur la détermination de la normale à l'interface dans chaque cellule où $\alpha \in ]0,1[$ \cite{aulisa2007interface}.  Ensuite, il utilise cette normale pour recalculer le volume de fluide dans chaque cellule par le biais de flux géométriques de directions fractionnées \cite{li1995calcul}. \\
+
+Afin d'assurer une continuité des paramètres physiques à l'interface, la masse volumique et la viscosité sont moyennées en utilisant la fraction volumique $\alpha$ tel que
+
+\begin{equation}
+\left\{
+\begin{aligned}
+\rho = \alpha \rho_a + (1-\alpha )\rho_b\\
+\eta = \alpha \eta_a + (1-\alpha)\eta_b
+\end{aligned}
+\right.
+\label{melange}
+\end{equation}
+
+De petites erreurs sur le calcul de la fraction volumique peuvent engendrer des erreurs significatives sur le calcul des propriétés physiques. De ce fait, une méthode de fonction de poids \cite{fuster2009numerical} est utilisée pour assurer une bonne conservation de la fraction volumique.
+
+Enfin, un nouveau terme pour la tension de surface apparait dans l'équation de conservation de la quantité de mouvement (\ref{NSmomentum2}). Ce terme est estimé par Gerris en utilisant l'approche "Continum-Surface-Force" (CSF) \cite{brackbill1992continuum} et l'équation de conservation devient alors :
+
+\begin{equation}
+\rho \left( \frac{\partial \underline{v} }{\partial t} + \underline{v}.\underline{\nabla} \, \underline{v} \right) = - \underline{\nabla} p + \eta\underline{\nabla}^2 \, \underline{v} + \rho\underline{g} + \sigma \kappa \underline{\nabla} \alpha .
+\label{NSmomentumVOF} 
+\end{equation}
+
+La qualité du suivi de l'interface proposé par Gerris ainsi que l'utilisation d'un maillage dynamique adaptatif lui permettent de réduire de façon drastique le temps de calcul par rapport à COMSOL Multiphysics\textsuperscript{\textregistered} tout en améliorant de façon significative la précision du calcul (voir chapitre \ref{modelFluids}). En revanche, Gerris présente des problèmes de convergence lors de la modélisation de fluides rhéofluidifiants et ne propose pas de modèles comportementaux pour les fluides viscoélastiques.
+
+\subsubsection{OpenFOAM\textsuperscript{\textregistered}}
+
+OpenFOAM\textsuperscript{\textregistered} (Open Field Operation and Manipulation) permet de modéliser une large variété de problèmes de la mécanique des milieux continus. Une description précise des équations constitutives résolues par OpenFOAM\textsuperscript{\textregistered} peut être trouvée dans la thèse de Jasak \cite{jasak1996error}.
+
+Parmi les différents solveurs proposés par la plateforme, trois seront particulièrement utilisés au cours de cette étude : IcoFOAM, InterFOAM et ViscoelasticInterFOAM. Ces trois solveurs permettent respectivement de résoudre des problèmes d'écoulements monophasique newtonien, multiphasique newtonien, et multiphasique viscoélastique. Tous ces solveurs résolvent les équations de Navier-Stokes via la méthode des volumes finis \cite{patankar1980numerical,versteeg2007introduction,ferziger2012computational} déjà introduite lors de la présentation du logiciel Gerris. Les équations sont résolues sur un système de coordonnées cartésiennes fixes sur un maillage structuré ou non. Le couplage entre vitesse et pression est résolu via une méthode de projection. Pour cela l'algorithme PIMPLE est utilisé, une combinaison des algorithmes SIMPLE \cite{patankar1972calculation} et PISO \cite{issa1986solution}.
+
+Une étape importante dans la mise en place de la méthode des volumes finis est l'étape d'interpolation des flux caractéristiques de l'écoulement sur les frontières des volumes de contrôles considérés. Cette opération est effectuée au moyen de schémas d'interpolation. OpenFoam\textsuperscript{\textregistered} intègre une large variété de paramètres numériques (méthodes de décomposition, schémas de discrétisation, préconditionnement, etc) que l'utilisateur peut modifier, lui permettant ainsi d'adapter et optimiser chaque cas numérique à la physique qu'il décrit.
+
+Les solveurs diphasique utilisent la méthode VOF \cite{hirt1981volume} déjà présentée. Les équations de transport de fraction volumique (\ref{eqAlpha}), de moyenne des propriétés physiques (\ref{melange}) et de conservation de la quantité de mouvement avec terme de tension de surface (\ref{NSmomentumVOF}) sont donc les mêmes pour OpenFOAM\textsuperscript{\textregistered} que pour Gerris. En revanche, aucune méthode de reconstitution de l'interface ni de fonction de poids n'est utilisée. Pour palier les problèmes de non-conservation de la fraction volumique, OpenFOAM\textsuperscript{\textregistered} introduit une vitesse de compression artificielle $\underline{v_r}$ \cite{weller2002derivation}. Celle-ci apparaît dans un nouveau terme dans l'équation de transport de la fraction volumique (\ref{eqAlpha}), qui s'écrit alors :
+
+\begin{equation}
+\frac{\partial \alpha}{\partial t} + \underline{\nabla} \cdot (\underline{v} \, \alpha) + \underline{\nabla} \cdot [\underline{v_r} \alpha(1-\alpha)] = 0.
+\label{eqCompression} 
+\end{equation}
+
+La vitesse de compression se calcule via :
+
+\begin{equation}
+\underline{v_r}=\underline{n_f} \, min\left[ C_{\alpha} \frac{|\phi|}{|\underline{S_f}|} , max\left( \frac{|\phi|}{\underline{|S_f|}}\right)\right]
+\label{defUr} 
+\end{equation}
+avec $\phi$ le flux volumique dans la cellule, $\underline{n_f}$ le flux normal unitaire à la face de la cellule et $S_f$ le vecteur surface situé au milieux de la face de la cellule orienté vers l'extérieur de celle-ci. Dans la zone de l'interface, $\underline{n_f}$ est calculé en utilisant les gradients de fraction volumiques. $C_\alpha$ est le coefficient de compression de l'interface précisé par l'utilisateur. 
+
+Enfin, OpenFoam\textsuperscript{\textregistered} propose une large variété de lois de comportement rhéologiques permettant de décrire des dynamiques d'écoulements de fluides rhéofluidifiants comme viscoélastiques. Nous présenterons dans la section \ref{chap2} certaines d'entre elles. \\
+
+Le tableau \ref{recaplogiciels} résume les caractéristiques de chaque logiciel présentés.
+
+\begin{table}[h]
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+   \hline
+   & & & \\
+   & COMSOL Multiphysics \textsuperscript{\textregistered} & Gerris & OpenFOAM\textsuperscript{\textregistered}  \\  
+   & & & \\   
+   \hline
+   Licence & Commerciale & GPL & GPL \\
+   Formulation & Éléments finis  & Volumes finis  & Volumes finis     \\
+   Traitement interface & Level-Set & VOF  & VOF   \\
+   Capture de l'interface & Inhérente & Reconstruction & Aucune \\
+   Maillage & Fixe & Adaptatif & Fixe \\   
+   Rhéofluidification & Oui & Oui\footnotemark{} & Oui \\
+   Viscoélasticité & Oui & Non & Oui \\
+   \hline
+\end{tabular}
+\caption{Récapitulatif des caractéristiques de chaque logiciel utilisé.}
+\label{recaplogiciels}
+\end{center}
+\end{table}	\footnotetext{Problèmes de convergence.}
+
+\section{Conclusions}
+
+L'impression jet d'encre représente la technologie d'impression la plus utilisée aujourd'hui et s'inscrit dans le cadre de la mécanique des fluides. Une des deux méthodes les plus utilisées, l'impression à jet continu (CIJ), représente le sujet principal de ce travail de thèse et demande une analyse pluridisciplinaire afin d'être mise en œuvre. Cette technique est pilotée par le phénomène physique d'instabilité de Rayleigh-Plateau, dont les caractéristiques sont décrites dans ce chapitre. En outre, et ce sujet ne sera pas développé dans cette thèse, le contrôle de la trajectoire des gouttes d'encre représente un problème couplant mécanique des fluides et électrostatique. Enfin, l'influence de la composition des encres utilisées sur l'écoulement représente un problème à l'interface entre la physique et la chimie. 
+
+Dans ce chapitre, les fluides dont la dynamique est discutée suivent tous la loi de Newton \ref{newton}. Dans le chapitre \ref{modelFluids}, nous décrirons les résultats obtenus pour de tels fluides que l'on qualifiera de modèles. En réalité, les encres utilisées dans les dispositifs d'impression peuvent manifester des propriétés non newtoniennes influant sur le développement de l'instabilité capillaire et sur la dynamique de brisure des jets. La nature de ces comportements ainsi que les mesures de leurs caractéristiques seront détaillées dans le chapitre \ref{caracEncres}. Enfin, le chapitre \ref{inksDynamics} présentera les comportements de brisure qui en résultent.
+
+Nous remarquons que deux paramètres d'observation sont récurrent dans le cadre de l'étude de l'instabilité de Rayleigh-Plateau : la croissance de l'instabilité et la dynamique de la brisure. Ces deux caractéristiques sont d'une importante cruciale pour le bon fonctionnement des dispositifs d'impression : le premier détermine la longueur de brisure et le second la dynamique des satellites. Afin d'obtenir une impression de qualité, on souhaite habituellement avoir la longueur de brisure la plus courte et donc la croissance d'instabilité la plus rapide. Cela permet de minimiser le temps de vol du jet pour éviter les perturbations potentielles. En outre, étant donné que la charge de déviation des gouttes est une fonction de la masses de ces dernières, la présence d'un satellite et donc d'une perte de masse empêche le bon fonctionnement des imprimantes. C'est pourquoi on cherche habituellement à briser les jets sans en générer. On constate dés lors que la qualité de l'impression est une fonction directe de la connaissance du phénomène de croissance de l'instabilité et de brisure du jet, d'où l'état de l'art conséquent effectué à ce sujet.
+
+\bibliographystyle{unsrt} %Style of Bibliography: plain / apalike / amsalpha / ...
+\bibliography{biblio} %You need a file 'literature.bib' for this.

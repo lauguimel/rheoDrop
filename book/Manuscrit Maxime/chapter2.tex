@@ -1,0 +1,587 @@
+Dans ce chapitre, une étude préliminaire concernant la dynamique de fluides modèles dans les dispositifs CIJ est effectuée. Elle se présente en trois parties : une première sur le sujet de l'écoulement précédant l'éjection (section \ref{sect4}), une seconde décrivant la dynamique du jet (section \ref{sect5}), puis une investigation numérique de l'influence de la gravité sur la brisure des jets (section \ref{sect6}).
+
+Il est particulièrement important d'étudier la nature de l'écoulement dans la tête d'éjection avant d'aborder la dynamique de brisure des jets. En effet, nous observerons par la suite de nos travaux que cette dynamique est fortement influencée par les profils de vitesse axiaux et radiaux à la sortie de la buse. Or, ces derniers dépendent de manière directe des propriétés des fluides éjectés et de la forme de la buse, qui constituent les deux principaux champs de paramètres d'investigation étudiés dans ce travail de thèse. Une description efficace de la nature du champ de vitesse dans la buse nous parait donc primordiale avant d'aborder les questions d'éjection et d'instabilité capillaire.
+
+\section{Écoulement dans la tête d'impression}
+\label{sect4}
+
+On parlera d'étude monophasique pour désigner les travaux sur les écoulements qui précédent la phase d'éjection. Après avoir présenté le banc d'étude expérimental sur lequel s'effectueront la plupart de nos expériences, nous observerons que la nature de cet écoulement a une influence significative sur la dynamique du jet et la croissance de l'instabilité.
+
+Outre la prise en main de l'outil numérique et les comparaisons avec des résultats expérimentaux et analytiques, cette étape a pour objectif de souligner parmi les nombreux paramètres de contrôle ceux qui semblent jouer un rôle crucial sur la dynamique du jet. De plus, ce travail nous permettra de lever certaines inconnues du système, notamment en ce qui concerne les conditions aux limites à appliquer au niveau de la paroi de la buse. D'une manière plus générale, ce chapitre accroit notre compréhension des phénomènes physiques en jeu dans l'écoulement et permet de mieux appréhender l'influence des géométries des têtes d'impression ainsi que des propriétés des fluides.
+
+\subsection{Présentation du dispositif d'impression}
+
+Toutes les visualisations expérimentales des brisures de jet se font dans les conditions CIJ au moyen de têtes d'impression identiques à celle que l'on peut retrouver dans les imprimantes commercialisées par la société Markem-Imaje$^{\mbox{\scriptsize{\copyright}}}$. La figure \ref{BCTI} présente le Banc de Caractérisation des Têtes d'Impression (BCTI) du centre R\&D de cette entreprise qui sera utilisé tout au long de ce travail de thèse. \\  
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=0.098]{Figures/Chapitre4/dispositifEntier_retouche2.png}
+\caption{Banc de Caractérisation des Têtes d'Impression. \ding{192} Système hydraulique : pompe, réserve d'encre et de solvant, bac à purge. \ding{193} Tête d'impression. \ding{194} Système de visualisation. \ding{195} Génération et contrôle de la stimulation. \ding{196} Bain thermostaté. \ding{197} Système d'acquisition et de contrôle.}
+\label{BCTI}
+\end{center}
+\end{figure}
+
+L'encre est initialement contenue dans une cuve \ding{192} puis mise sous pression au moyen d'une pompe pour assurer l'écoulement. Elle parvient jusqu'à la tête d'impression \ding{193} d'où elle est éjectée. Cette tête d'impression est contrôlée en température via le bain thermostaté \ding{196} afin d'assurer les bonnes propriétés de l'encre. Le jet est stimulé via un générateur basse fréquence \ding{195} pour provoquer la brisure. Les buses d'impression ont des tailles micrométriques ($R_{out} \simeq 60 \mu m$), des vitesses élevées ($v \simeq 20 \, m/s$) et sont stimulés à des fréquences importantes ($f = 62.5 \, kHz$). De ce fait, l'utilisation d'une caméra rapide entrainerait un coût de stockage colossal et procurerait des résolutions d'images faibles. Le système de visualisation JetXpert$^{\mbox{\scriptsize{\copyright}}}$ \ding{194} offre une alternative à ce problème en stroboscopant le jet pour acquérir des images échantillonnées. Lorsque la fréquence du stroboscope est synchronisée avec celle de la stimulation, on visualise ainsi un jet fixe. Un simple déphasage permet alors d'observer l'état d'instabilité sur l'ensemble d'une période de stimulation. Tous ces éléments sont reliés et contrôlés par le système d'acquisition \ding{197}. \\
+
+La zone d'impression est agrandie sur la figure \ref{tetedimpression} où l'on retrouve le système de visualisation JetXpert$^{\mbox{\scriptsize{\copyright}}}$ \ding{194} ainsi que la tête d'impression \ding{193}. On note aussi la présence des sondes de pression et de température \ding{198} nous permettant d'assurer les bonnes propriétés de l'encre et de l'écoulement. Ces sondes sont situées à l'entrée du corps de stimulation, composant ultime de la tête d'impression.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=0.09]{Figures/Chapitre4/tetedimpression_retouche2.png}
+\caption{Banc de Caractérisation des Têtes d'Impression. \ding{193} Tête d'impression. \ding{194} Système de visualisation. \ding{198} Sondes de pression et de température.}
+\label{tetedimpression}
+\end{center}
+\end{figure}
+
+Les jets d'encre dans les dispositifs CIJ sont générés par le passage à travers un orifice de taille micrométrique qu'on nomme `buse d'impression'. La forme et la matière de cette buse peuvent être très variables suivant les applications industrielles et ont une influence significative sur la dynamique du jet. Dans cette étude, elles seront en inox et leur diamètre sera de l'ordre de la soixantaine de micromètres. La buse d'impression est percée sur une plaque avant d'être montée en sortie de ce qu'on appelle le \textit{corps de stimulation}. Ce composant essentiel des têtes d'impression, illustré sur la figure \ref{corpsStim}, contient tous les éléments nécessaire à l'éjection et à la stimulation du jet, depuis la buse jusqu'à l'actionneur piézoélectrique. \\
+
+\begin{figure}[h] 
+    \vspace{3cm}
+    \hspace{1cm}
+     \def\svgwidth{4.2cm}  
+    \import{}{Figures/Chapitre4/buseCorpsPic.eps_tex}
+     \def\svgwidth{2.9cm}  
+     \hspace{2.5cm}
+    \import{}{Figures/Chapitre4/corpsBuse.eps_tex}
+    \vspace{0.5cm}
+    \caption{Représentation du corps de stimulation. A gauche le corps de stimulation réel. A droite sa coupe schématisée.}
+    \label{corpsStim}
+\end{figure}
+
+Après le passage dans la cavité contenant l'actionneur piézoélectrique, l'encre parvient dans une zone cylindrique de $500 \,\mu m$ de diamètre appelée \textit{réservoir}, dernière  étape avant le passage dans la buse d'éjection (voir figure \ref{cds}). \\ 
+
+Une simulation numérique préliminaire concernant l'écoulement dans le corps de stimulation est effectuée au moyen du logiciel COMSOL Multiphysics\textsuperscript{\textregistered}. Cette étude en régime stationnaire prend en compte l'intégralité de la géométrie 3D du corps de stimulation et simule l'écoulement d'un fluide newtonien de masse volumique $\rho=850 \, kg.m^{-3}$ et de viscosité $\eta=3.5 \, mPa.s$ soumis à un gradient de pression de $\Delta p = 3 \, bars$ entre l'entrée et la sortie. A toutes les parois internes sont appliquées des conditions d'adhérence parfaite. Le conduit de purge visible sur la figure \ref{corpsStim} n'est pas modélisé étant donné qu'il ne s'y produit aucun écoulement en condition d'impression. \\
+
+\begin{figure}[h] 
+    \centering
+    \vspace{0.5cm}
+     \def\svgwidth{12cm}  
+    \import{}{Figures/Chapitre4/cds.eps_tex}
+    \caption{Coupe de simulation numérique 3D de l'écoulement dans le corps de stimulation. Représentation du champ de module de vitesse dans l'écoulement.}
+    \label{cds}
+\end{figure}
+
+On remarque sur la figure \ref{cds} que les réductions de diamètres de conduites sont tellement importantes que les vitesses dans les zones en amont du réservoir sont extrêmement faibles. L'essentiel de l'accélération du fluide et de la chute de pression se fait donc au niveau de la jonction entre le réservoir et la buse. De ce fait, et par la suite, les géométries utilisées pour les simulations numériques ne prendront donc en compte que ces deux éléments. Comme on le remarque sur la figure \ref{geomType}, ces géométries présentent une symétrie de révolution autour de l'axe de la buse, ce qui permet d'effectuer les simulations en géométrie 2D axisymétrique et ainsi réduire le temps de calcul.  \\
+
+\begin{figure}[h] 
+    \centering
+    \vspace{0.5cm}
+     \def\svgwidth{10cm}  
+    \import{}{Figures/Chapitre4/geomType.eps_tex}
+    \caption{Géométrie type utilisée pour les simulations numériques.}
+    \label{geomType}
+\end{figure}
+
+La géométrie type utilisée pour la suite de nos travaux est visible sur la figure \ref{geomType}. L'écoulement est provoqué en appliquant une condition de pression fixe à l'entrée du réservoir supérieure à la pression atmosphérique imposée à la sortie de la buse. Sur la figure \ref{geomType}, la jonction entre le réservoir et la buse est représentée comme une contraction brusque d'angle $90 \degres$. En réalité, la jonction est adoucie avec la présence d'un chanfrein où d'un raccordement circulaire de dimensions connues (voir figure \ref{buseReelle}). Comprendre l'influence de la géométrie de cette zone de raccordement pour les encres constitue un des objectifs principaux de ce travail de thèse et fait l'objet d'une publication présentée dans le chapitre \ref{inksDynamics}. La chute de pression au passage d'un tel orifice peut se calculer dans certaines conditions et en première approximation de façon analytique via la théorie des pertes de charge. C'est ce qui va être développé dans la section \ref{sectionPDC}.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=0.1]{Figures/Chapitre4/buseReelle.png}
+\caption{Buse d'éjection réelle observée au MEB.}
+\label{buseReelle}
+\end{center}
+\end{figure}
+
+\subsection{Perte de charge dans la buse}
+\label{sectionPDC}
+
+En hydraulique, l'étude de l'évolution des grandeurs caractéristiques d'un écoulement en conduite se fait souvent par le biais du calcul de la perte de charge. On définit la charge hydraulique $H_T$ :
+
+\begin{equation}
+H_T = \frac{v^2}{2g} + \frac{p}{\rho g} + z,
+\label{pdc}
+\end{equation}
+avec $z$ l'altitude à laquelle se trouve la section fluide. 
+
+La perte de charge représente la diminution de la grandeur $H_T$ le long de l'écoulement.
+
+On distingue habituellement deux types de pertes de charges : singulière et régulière. Une perte de charge singulière représente la chute de pression due à la présence d'une singularité ponctuelle dans l'écoulement, telle qu'une réduction de section fluide ou un raccordement. Pour chaque type de singularité, il existe dans la littérature des expressions déterminées de façon empiriques donnant la perte de charge en fonction des différents paramètres de l'écoulement \cite{idel1969memento}. Ces expressions, généralement valables pour des écoulements de fluides newtoniens, seront dans cette étude comparées aux résultats numériques et expérimentaux obtenus par ailleurs.
+Une perte de charge régulière (ou linéaire) représente une chute de pression continue le long d'une conduite uniforme, généralement causée par les frottements visqueux du fluide sur la paroi. Elle s'exprime via l'équation de Darcy-Weisbach :
+
+\begin{equation}
+J = -\frac{\partial H_T}{\partial z} = \Lambda \frac{v^2}{2gD_H}, 
+\label{pdc_lin}
+\end{equation}
+avec $z$ la position le long de la conduite, $D_H$ le diamètre hydraulique de la conduite et $\Lambda=\Lambda(Re,\epsilon_{s}^{*})$ le coefficient de perte de charge linéaire sans dimension, fonction du nombre de Reynolds et  de la rugosité relative de la conduite $\epsilon_{s}^* = \epsilon_s / D_H $.
+
+La rugosité de la conduite $\epsilon_s$ représente la taille caractéristique des aspérités à la surface de la paroi. Elle dépend du procédé de fabrication de la conduite et du matériau utilisé. Dans notre cas, les écoulements évoluent dans des conduites circulaires, le diamètre hydraulique est donc égal au diamètre de la buse : $D_H = d$. \\
+
+Dans le cas d'un écoulement de Poiseuille établi, sans rugosité particulière et en régime laminaire, le coefficient de perte de charge régulière vaut :
+
+\begin{equation}
+\Lambda = \frac{64}{Re}.
+\label{Lambda_Poiseuille}
+\end{equation}
+
+En hydraulique, on a l'habitude d'utiliser le diamètre comme longueur caractéristique dans le calcul du nombre de Reynolds. L'expression de la perte de charge régulière sur une longueur de conduite circulaire $l$ est donc :
+
+\begin{equation}
+J = \frac{\Delta H_T}{l} = \frac{32 \eta}{\rho g d^2} v.
+\label{pdc_Poiseuille}
+\end{equation}
+
+Dans notre cas d'étude, on suppose que la perte de charge régulière dans le réservoir est négligeable devant celle dans la buse étant donné les très faibles vitesses dans ce dernier. Le passage à travers la contraction brusque provoque quant à lui une perte de charge singulière que l'on appelle perte de charge de Borda. La sortie de l'encre à l'air libre ajoute des effets de tension de surface qui ont également un impact sur la variation de pression au sein de l'écoulement. En définitive, nous pouvons exprimer la variation de pression dans l'écoulement permanent en fonction de la vitesse moyenne en entrée $U_1$ et en sortie $U_2$ de la façon suivante :
+
+\begin{equation}
+\Delta p = \underbrace{\frac{1}{2} \rho (U_{2}^2 -  U_{1}^2)}_{\textding{192}} + \underbrace{\frac{1}{2}K_{RB} U_{2}^2}_{\textding{193}} + \underbrace{\frac{32 \eta l}{d^2} U_2}_{\textding{194}}  + \underbrace{\frac{2 \sigma}{d}}_{\textding{195}} 
+\label{dP}
+\end{equation}
+
+Le terme \ding{192} représente l'augmentation d'énergie cinétique entre l'entrée et la sortie de la buse. Pour lever l'inconnue $U_1$, on peut utiliser l'équation de conservation du débit soit $\pi d_{1}^2 U_1 = \pi d_{2}^2 U_2$, ce qui nous donne 
+
+\begin{equation}
+U_1 = \frac{d_{2}^2}{d_{1}^2}U_2.
+\label{U1}
+\end{equation}
+
+Le terme \ding{193} correspond à la perte de charge singulière due au rétrécissement brusque de la section. Comme on peut le voir sur la figure \ref{dc}, une zone de recirculation peut se former induisant un rétrécissement du diamètre fluide apparent $d_C$. On parle alors de section contractée et le décollement de la veine fluide entraine une neutralisation de la zone comprise entre la veine liquide décollée et la veine solide de la géométrie.
+
+\begin{figure}[h] 
+    \centering
+    \vspace{0.5cm}
+     \def\svgwidth{12cm}  
+    \import{}{Figures/Chapitre4/Krb.eps_tex}
+    \caption{Mise en évidence du décollement de couche limite observé pour les contractions brusques de section.}
+    \label{dc}
+\end{figure}
+ 
+L'expérience montre qu'en régime laminaire et lorsque le rayon de la buse est faible devant le rayon du réservoir, la perte de charge mesurée entre ($d_1$) et ($d_C$) est négligeable (on ne prend pas en compte les recirculations éventuelles dans les coins du réservoir). La perte de charge se localise alors entre ($d_C$) et ($d_2$) au moment de l'élargissement de la veine fluide. C'est pourquoi on trouve dans la littérature \cite{idel1969memento} que le coefficient de perte de charge $K_{RB}$ dépend explicitement de ces deux valeurs selon la relation : 
+
+\begin{equation}
+K_{RB} = \left(\frac{d_2}{d_C}-1\right)^2.
+\label{KRB}
+\end{equation}
+
+Lorsque la taille du réservoir est grande devant la taille de la buse comme dans notre cas, $K_{RB}$ a souvent une valeur proche de $0.5$.\\
+
+L'introduction du coefficient de rétrécissement brusque $K_{RB}$ permet de quantifier la perte de charge due à la singularité géométrique. Pourtant, il ne prend pas en compte : \\
+\begin{itemize}
+\item Les frottements pariétaux au moment du rétrécissement
+\item Les éventuels écoulements dans les zones de recirculation
+\item La valeur du coefficient de répartition des vitesses qui peut différer de l'unité \\
+\end{itemize}
+
+Le terme \ding{194} désigne la perte de charge régulière due au frottement pariétal dans la buse. Ce terme n'intervient que pour un fluide visqueux ($\eta \neq 0$). L'expression (\ref{pdc_Poiseuille}) tire sa validité de l'hypothèse d'écoulement de type Poiseuille établi dans la buse. Nous verrons par la suite que suivant les dimensions des buses, les fluides considérés, et les conditions d'écoulement, cette dernière hypothèse n'est pas forcément respectée. \\
+
+Enfin, le terme \ding{195} représente l'effet de la pression capillaire en sortie due à la tension de surface entre l'air et le fluide. \\
+
+On soulignera le fait que cette théorie fait apparaître deux inconnues : en premier lieu la valeur du paramètre $K_{RB}$ adaptée à notre cas d'étude, et ensuite l'expression analytique de la perte de charge régulière dans la buse. De plus, nous pouvons remarquer que ces incertitudes dépendent des mêmes paramètres : le gradient de pression, le rayon de la buse et la viscosité du fluide. Nous verrons par la suite que la comparaison des résultats donnés par la théorie avec les résultats numériques et expérimentaux nous font douter de l'exactitude de l'expression (\ref{dP}), qui comme on l'a déjà exprimé représente une première approximation et non le cas réel.
+
+\subsection{Résultats numériques}
+
+La géométrie \ref{geomType} est modélisée en utilisant le logiciel COMSOL Multiphysics\textsuperscript{\textregistered}. L'objectif principal de cette étude préliminaire est de valider nos premiers modèles numériques par une comparaison avec la théorie d'une part et les études expérimentales d'autre part. La simulation est effectuée en régime stationnaire. La buse utilisée appartient à la famille des buses GS, c'est à dire ayant un chanfrein court entre la buse et le réservoir. Pour ces premières observations, le chanfrein n'est pas pris en compte et nous  modélisons donc une contraction brusque entre la buse et le réservoir. Nous nommons cette buse $GS_1$ et les dimensions de la géométrie (voir figure \ref{geomType} pour définitions des dimensions) sont données dans le tableau \ref{dimensionsGSMono}. Les simulations sont effectuées en régime stationnaires sur un maillage fixe aux mailles triangulaires de taille $\Delta x = 0.6 \, \mu m$. La zone proche de la paroi de la buse est maillée en utilisant un maillage de type couche limite sous la forme de quadrangles. Ce type de maillage permet d'obtenir des résolutions radiales $\Delta r = 0.16 \, \mu m$ au niveau de la paroi, zone où le profil de vitesse est supposé présenter les gradients les plus importants. Les caractéristiques de ce maillage sont détaillées dans l'annexe \ref{annexe_maillages}, et une étude de convergence a été effectuée afin de vérifier que le profil de vitesse en sortie de buse ne dépend plus de la taille des mailles. Les calculs sont rapides : environ $34$ secondes pour chaque simulation.
+
+\begin{table}[h]
+\begin{center}
+\begin{tabular}{ccccc}
+   \hline
+   Buse      & $l \, (\mu m)$  & $d \, (\mu m)$ & $L \, (\mu m)$ & $D \, (\mu m)$   \\
+	 \hline
+   $GS_1$   & $75$  & $67$  & $500$ & $500$       \\
+	 \hline
+\end{tabular}
+\caption{Dimensions de la buse $GS_1$.}
+\label{dimensionsGSMono}
+\end{center}
+\end{table}	
+
+Au cours de notre étude, nous nous intéresserons particulièrement à l'évolution de la vitesse moyenne en sortie de la buse. C'est la grandeur qui nous servira d'élément de comparaison entre études numériques, expérimentales, et analytiques. \\
+
+\subsubsection{Vérifications analytiques}
+
+Une variation du nombre de Reynolds est effectuée sous COMSOL Multiphysics\textsuperscript{\textregistered} pour mettre en évidence le décollement de la couche limite dans la buse. Une condition à la limite d'adhérence parfaite est appliquée à la paroi, celle-ci sera discutée par la suite. Les résultats sont présentés sur la figure \ref{LimiteRecirculationRe} et indiquent que le phénomène de décollement se déclenche à partir d'un nombre de Reynolds critique $Re_c$. Lorsque $Re>Re_c$ (figure \ref{LimiteRecirculationRe}.c), on remarque la formation d'une zone de recirculation du fluide au niveau de la paroi peu après la contraction. Plus le nombre de Reynolds augmente, plus le décollement et donc la taille de cette zone de recirculation augmente. L'origine de ce décollement est donc inertielle, et elle est dissipée par les effets visqueux. \\
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=0.4]{Figures/Chapitre4/Re68.png}\hspace{1cm}
+\includegraphics[scale=0.4]{Figures/Chapitre4/Re133.png}\hspace{1cm}
+\includegraphics[scale=0.4]{Figures/Chapitre4/Re618.png}\\
+\end{center}
+\hspace{2.75cm} (a) \hspace{4.7cm} (b) \hspace{4.75cm} (c)
+\caption{Lignes de courant dans la buse pour trois nombres de Reynolds différents correspondant à : (a) $Re=68$ : la couche limite reste collée à la paroi ; (b) $Re_c=133$ : cas limite précédant le décollement ; (c) $Re=618$ : décollement de la couche limite, formation d'une zone de recirculation.}
+\label{LimiteRecirculationRe}
+\end{figure}
+
+Le nombre de Reynolds critique $Re_c$ observé sur la figure \ref{LimiteRecirculationRe}.b est déterminé  en relevant la valeur de la contrainte visqueuse axiale au niveau de la paroi. En effet, cette dernière prend des valeurs négatives lors du décollement de la couche limite.
+
+Dans les dispositifs CIJ, le nombre de Reynolds caractéristique est généralement compris entre $100$ et $200$, ce qui laisserait présager l'apparition de zones de recirculation proche de la paroi de nos buses.\\
+
+Une série de simulations numériques préliminaires sont effectuées dans des conditions proches des conditions CIJ. Le fluide est choisi newtonien, avec une masse volumique $\rho=1000 \, kg.m^{-3}$ et une viscosité qu'on fera varier dans l'intervalle $0.5 \, - \, 8 \, mPa.s$. Un gradient de pression constant est appliqué à l'écoulement via des conditions aux limite de Dirichlet sur la pression en entrée de réservoir et en sortie de buse :
+
+\begin{equation}
+  \Delta p = p_{in} - p_{out} = 3-1 = 2 \, bars,
+\label{CL_P}
+\end{equation}
+et des conditions de Neumann sur la vitesse :
+
+\begin{equation}
+ \left. \frac{\partial \underline{v}}{\partial z} \right|_{in} =\left. \frac{\partial \underline{v}}{\partial z} \right|_{out}=0.
+\label{CL_P}
+\end{equation}
+
+Sur la figure \ref{UmuNumTheo}, les vitesses moyennes en sortie de buse obtenues sous COMSOL Multiphysics\textsuperscript{\textregistered} sont comparées au calcul analytique via la formule (\ref{dP}) en considérant $K_{RB}=0.5$.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=0.7]{Figures/Chapitre4/U_mu}
+\caption{Comparaison de la vitesse moyenne en sortie de buse entre les données numériques et les prédictions analytiques de la relation (\ref{dP}).}
+\label{UmuNumTheo}
+\end{center}
+\end{figure}
+
+Comme prévu, la formule analytique prévoit une variation linéaire de la vitesse moyenne en sortie de buse en fonction de la viscosité $\eta$. En effet, cette dernière n'intervient que dans le calcul de la perte de charge linéaire. On a pourtant pu constater précédemment que la variation du nombre de Reynolds avait une influence sur la nature de la zone de recirculation, donc sur la perte de charge de Borda. Les résultats numériques mettent en évidence un comportement non linéaire à faible viscosité pour la vitesse moyenne en sortie de buse. En effet, pour $\eta \le 3 \, mPa.s$, les effets inertiels sont prédominants et le nombre de Reynolds plus élevé. On remarque alors une augmentation de la vitesse moyenne en sortie de buse avec la viscosité. Ce résultat contre-intuitif vient de la nature dissipative de la viscosité sur la formation de la zone de recirculation. En effet, cette dissipation limite la perte de charge et accélère le jet malgré l'augmentation des frottements pariétaux également d'origine visqueuse. En réalité, l'écoulement au voisinage de la veine contractée ne `voit pas' la paroi de la buse en raison de la présence de la zone de recirculation, ce qui réduit les frottement pariétaux. On vérifie que le nombre de Reynolds correspondant à cette augmentation est de $Re \ge 140$, il se situe donc sur la plage de nombre de Reynolds correspondant au décollement de la couche limite. La formule analytique (\ref{dP}) est donc incapable de prédire l'intégralité du comportement de l'écoulement sur la plage de viscosité considérée. \\
+
+Lorsque la viscosité augmente, la courbe numérique prend une allure linéaire et son coefficient directeur se rapproche de celui de la courbe analytique. La valeur du coefficient de perte de charge $\Lambda$ analytique semble donc correcte pour les fortes viscosités. En revanche, un décalage persiste entre les deux courbes, potentiellement dû à mauvaise prise en compte de la perte de charge singulière et donc d'une valeur $K_{RB} = 0.5$ inadaptée pour notre cas d'étude. \\
+
+Enfin, rappellons que la formule (\ref{Lambda_Poiseuille}) pour le calcul de la perte de charge régulière suppose un écoulement de Poiseuille établi dans la conduite. Or la longueur d'établissement $L_e$ d'un profil établi pour un écoulement entrant dans une conduite cylindrique est donnée par la relation \cite{durst2005development}:
+
+\begin{equation}
+  \frac{L_e}{d}=[(0.619)^{1.6} + (0.0567 Re)^{1.6}]^{1/1.6}.
+\label{Le}
+\end{equation}
+
+Pour des nombres de Reynolds $Re \in [100,200]$, la longueur d'établissement de l'écoulement vérifierait donc : $L_e \in [57 \, d , 113 \, d]$. Or, la longueur de buse est de $l = 75 \, \mu m = 1.12 \, d$. L'écoulement n'est donc pas établi à la sortie de la buse.
+
+En effet, si on observe le profil de vitesse en sortie de la buse pour différentes viscosités, nous observons qu'ils ne correspondent pas à un profil de Hagen-Poiseuille (voir figure \ref{comparaisonPoiseuille}).
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=1]{Figures/Chapitre4/U}
+\caption{Comparaison des profils de vitesse en sortie de buse numérique (-----) avec des profils de Poiseuille établis (- - -) pour différentes viscosités dynamiques.}
+\label{comparaisonPoiseuille}
+\end{center}
+\end{figure}
+
+La formule (\ref{Lambda_Poiseuille}) donnant la valeur du coefficient de perte de charge linéaire utilisé dans (\ref{dP}) est donc inadapté à notre étude, en particulier pour les faibles viscosités. \\
+
+Si les observations numériques sont cohérentes lorsqu'on observe les résultats qualitatifs et quantitatifs, les comparaisons avec les prédictions de la théorie de la perte de charge mettent en évidence des divergences significatives. N'ayant pas connaissance de formules analytiques alternatives permettant d'effectuer des études comparatives avec nos simulations, des comparaisons directes avec les résultats expérimentaux obtenus sur le BCTI sont effectuées.
+
+\subsubsection{Comparaison avec les résultats expérimentaux}
+\label{vitessesExpNum}
+
+La buse utilisée est la même que précédemment. En revanche, pour se rapprocher du cas réel, nous modélisons cette fois-ci un chanfrein faisant office de jonction entre la buse et le réservoir (voir figure \ref{busechanfreinSketch}). Ce dernier a une longueur $l_{c} = 7 \, \mu m$ et nous notons $d_{in}=78.5 \, \mu m$ le diamètre d'entrée de buse et $d_{out}=67 \, \mu m$ son diamètre de sortie.
+
+\begin{figure}[h] 
+    \centering
+    \vspace{0.7cm}
+     \def\svgwidth{6cm}  
+    \import{}{Figures/Chapitre4/buses2Sketch.eps_tex}
+    \caption{Schéma de buse avec présence de chanfrein.}
+    \label{busechanfreinSketch}
+\end{figure}
+
+En dehors de la présence du chanfrein, le maillage est le même que pour la géométrie avec angle vif. Le maillage dans le chanfrein est raffiné avec des mailles $\Delta x = 0.4 \, \mu m$ afin de capter au mieux les variation de vitesse et de pression au moment de la transition entre les conduites. Les caractéristiques du maillages sont détaillées dans l'annexe \ref{annexe_maillages}.
+
+Les deux conditions de contact entre le fluide et la paroi, glissement ou adhérence, seront testées afin de déterminer laquelle est la plus réaliste pour notre étude. Les simulations seront effectuées pour différentes valeurs du gradient de pression entre l'entrée et la sortie de la géométrie.
+
+Malgré la présence de mailles supplémentaires, le calcul est bien plus rapide que pour la géométrie à angle vif : $t_{calc}=8 \, s$. Cette accélération s'explique par la singularité que représentait l'angle vif auparavant, retardant la convergence des résultats.
+
+Les fluides utilisés sont newtoniens et leurs propriétés sont résumées dans la table \ref{fluidesMono}. \\
+
+\begin{table}[h]
+\begin{center}
+\begin{tabular}{cccc}
+   \hline
+   Fluide         &	$\rho	\, (kg/m^3)$ & $\eta \, (mPa.s)$ & $\sigma \, (mN/m) $   \\
+	 \hline
+   \ding{192} Eau            & $997$              & $1$              & $72$                  \\
+   \ding{193} Eau + Glycérol & $1115.3$           & $4.84$           & $69$                  \\
+	 \hline
+\end{tabular}
+\caption{Écoulement dans la buse : propriétés physicochimiques des fluides utilisés}
+\label{fluidesMono}
+\end{center}
+\end{table}	
+
+Numériquement, la vitesse moyenne en sortie est obtenue en intégrant le profil de vitesse axiale sur la section de sortie. Elle est donc calculée directement à l'extrémité de la buse. Expérimentalement, les mesures ne peuvent être faites de cette façon. Nous procédons donc à la mesure de la longueur d'onde de l'instabilité sur un jet stimulé à fréquence $f$ donnée. La vitesse moyenne est alors calculée via la distance $d_{ng}$ entre un nombre $n$ de gouttes : \\
+
+\begin{equation}
+v_{moy,exp} = \frac{d_{ng}f}{n}.
+\label{calcul_V_exp}
+\end{equation} 
+
+La vitesse ainsi mesurée n'est pas la vitesse du jet à la sortie de la buse, mais la vitesse moyenne du train de goutte, soit celle du jet établi. Or, comme l'ont souligné Middleman et Gavis  \cite{middleman1961expansion} puis Gavis \cite{gavis1967expansion} (voir figure \ref{reducDiamJet}), le diamètre d'un jet à la sortie d'une buse évolue en fonction du nombre de Reynolds et du rapport entre la longueur de la buse et son diamètre. \\
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=0.3]{Figures/Chapitre4/gavisFig.png}
+\caption{Évolution du coefficient de contraction/expension du jet $\chi$ en fonction du nombre de Reynolds pour différents rapports $l/d_{out}$.}
+\label{reducDiamJet}
+\end{center}
+\end{figure}
+
+D'après les ordres de grandeurs de nos nombres de Reynolds, notre jet va se contracter après la sortie de la buse. De ce fait, à débit constant, la vitesse moyenne sur une section augmente entre la sortie et la zone de jet établi. Il est donc nécessaire de faire intervenir le coefficient de contraction du jet $\chi = d_j / d_{out}$ avec $d_j$ le diamètre du jet afin de corriger notre mesure de vitesse. \\
+
+Une étude numérique du calcul du coefficient contraction de jet a été effectuée au préalable pour confirmer que notre étude numérique aboutissait aux mêmes résultats que Gavis (voir annexe \ref{annexe_reducDiametreJet}). Dans la suite de ce travail, nous utiliserons systématiquement la figure \ref{reducDiamJet} afin de calculer le coefficient de contraction du jet de fluides newtoniens.\\
+
+Le rapport entre la longueur de la buse et son diamètre vaut $l/d = 1.12$. Le nombre de Reynolds a été calculé via la vitesse moyenne en sortie de buse pour chaque cas numérique monophasique, avec une condition de glissement ou non. Il nous a ainsi été possible de calculer le coefficient de contraction du jet $\chi = d/d_j$ grâce auquel nous avons pu corriger la vitesse numérique pour la comparer à la vitesse expérimentale dans chaque cas. La figure \ref{comNumExp} présente les résultats de ces études pour les fluides \ding{192} et \ding{193}. \\
+
+\begin{figure}[h]
+\hspace{4.6cm} Fluide \ding{192} \hspace{4.4cm}  Fluide \ding{193}
+\begin{center}
+\includegraphics[scale=0.47]{Figures/Chapitre4/U_exp_num_eau}
+\includegraphics[scale=0.47]{Figures/Chapitre4/U_exp_num_glyc}
+\caption{Comparaison entre les vitesses mesurées expérimentalement sur le BCTI et les résultats numériques pour les deux conditions à la limite à la paroi.}
+\label{comNumExp}
+\end{center}
+\end{figure}
+
+Nous observons que dans tous les cas, c'est la modélisation avec condition d'adhérence à la paroi qui se rapproche le plus des résultats expérimentaux. Les faibles erreurs observées pour le fluide \ding{193} peuvent avoir pour origine la valeur du coefficient de contraction de Gavis qui diffère d'environ $1 \, \%$ des prédiction numériques (voir annexe \ref{annexe_reducDiametreJet}). En effet, l'erreur sur la vitesse est du même ordre de grandeur. Par la suite, la condition à la limite au niveau des parois de la buse sera donc systématiquement une condition d'adhérence parfaite. En outre, nous pouvons mettre en évidence l'excellente concordance des résultats numériques avec les résultats obtenus sur le BCTI. Il est important de préciser que si à l'avenir des études devaient être effectuées sur des buses percées en utilisant une autre méthode ou dans des matériaux différents, la condition à la limite à la paroi devrait être remise en question.  \\
+
+Observons à présent l'influence du chanfrein sur l'écoulement dans la buse. Des simulations numériques du passage du fluide \ding{192} à travers la buse $GS_1$ avec chanfrein ont été effectuées pour le même nombre de Reynolds que sur la figure \ref{LimiteRecirculationRe}. Les nouvelles lignes de courant sont représentées sur la figure \ref{ecoulementChanfrein}.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=0.4]{Figures/Chapitre4/Re71.png}\hspace{1cm}
+\includegraphics[scale=0.4]{Figures/Chapitre4/Re137.png}\hspace{1cm}
+\includegraphics[scale=0.4]{Figures/Chapitre4/Re688.png}\\
+\end{center}
+\hspace{2.8cm} (a) \hspace{4.7cm} (b) \hspace{4.7cm} (c)
+\caption{Lignes de courant et champs de vitesse dans la buse avec chanfrein pour trois nombres de Reynolds différents correspondant à : (a) $Re=71$ ; (b) $Re_c=137$ ; (c) $Re=688$.}
+\label{ecoulementChanfrein}
+\end{figure}
+
+On observe que le chanfrein empêche le décollement de la couche limite. En effet, les cas (b) et (c) ne manifestent pas de zone de recirculation après la contraction comme c'est le cas de la buse sans chanfrein. Étudions à présent l'évolution de la vitesse moyenne en sortie de buse en fonction de la viscosité à $\Delta p=2bars$. Les valeurs relevées sur la figure \ref{Umuchanfrein} correspondent à des nombres de Reynolds allant de $30$ à $1400$. On n'observe pas d'augmentation de la vitesse avec la viscosité lorsque cette dernière est faible. Ce dernier phénomène était donc bien dû au décollement de couche limite visible sur la figure \ref{LimiteRecirculationRe}, ici dissipé par la présence du chanfrein.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=0.7]{Figures/Chapitre4/U_mu_ch}
+\caption{Vitesse moyenne en sortie de buse pour $\Delta p = 2 \, bars$ en fonction de la viscosité dynamique du fluide de masse volumique $\rho=997 \, kg.m^{-3}$.}
+\label{Umuchanfrein}
+\end{center}
+\end{figure}
+
+On peut conclure sur l'utilité du chanfrein d'adoucir la transition entre le réservoir et la buse, en dissipant notamment les phénomènes de recirculation par décollement de la couche limite lorsque le nombre de Reynolds est très important. Dans les dispositifs d'impression CIJ, ce type de comportement fortement non linéaire n'interviendra donc pas.\\
+
+A présent que les inconnues telles que la condition aux limites à la paroi ou le ratio de contraction du jet en sortie de buse ont été levées, il est possible d'aborder le sujet de la dynamique des jets avec plus de justesse et de facilité.
+
+\section{Formation des gouttes}
+\label{sect5}
+
+Cette section présente les premiers résultats numériques décrivant la dynamique de brisure de jets ou de cylindres de fluide statiques soumis à une instabilité capillaire. 
+
+Cette étude nous permettra notamment de déterminer les paramètres d'étude numérique indispensables à la description adéquate de l'interface. Nous mettrons également en évidence les avantages et inconvénients des différents logiciels utilisés les uns par rapport aux autres. Les résultats numériques sont comparés à la dynamique observée expérimentalement sur le BCTI.
+
+\subsection{Influence de la tension de stimulation}
+
+La première investigation numérique est effectuée sous le logiciel COMSOL Multiphysics\textsuperscript{\textregistered}, logiciel utilisé dans le centre R$\&$D de la société Markem-Imaje. La géométrie utilisée est axisymmétrique et contient le réservoir, la buse ainsi qu'une sortie à l'air libre (voir figure \ref{geomJet}). 
+
+\begin{figure}[h] 
+    \centering
+    \vspace{0.5cm}
+     \def\svgwidth{12cm}  
+    \import{}{Figures/Chapitre5/geomDiphas.eps_tex}
+    \caption{Géométrie utilisée pour les simulations numériques du procédé CIJ.}
+    \label{geomJet}
+\end{figure}
+
+La stimulation est appliquée en entrée de réservoir sous la forme d'une condition à la limite de type variation périodique de la pression :
+
+\begin{equation}
+p(z=0,t) = p_{in} + A_p \, cos(2 \pi f t),
+\label{stimP}
+\end{equation}
+avec $p_{in}$ la valeur de la pression constante choisie pour générer l'écoulement, $A_p$ l'amplitude de stimulation en bar, et $f$ la fréquence de stimulation. Pour toutes nos comparaisons entre études numériques et expérimentales, la fréquence de stimulation est choisie égale à $f=62.5 \, kHz$, soit la fréquence de résonance de l'actionneur piézoélectrique. Expérimentalement, nous contrôlons le signal électrique stimulant l'actionneur, en conséquence, nous n'avons pas d'information sur l'amplitude de la stimulation en pression. La correspondance entre amplitudes de stimulations en tension et en pression est donc une inconnue du système qui sera déterminée en comparant nos mesures expérimentales et numériques.
+
+Les fluides utilisés sont des mélanges d'eau et de glycérol newtoniens et leurs propriétés physicochimiques sont récapitulées dans le tableau \ref{fluidPropertiesChap5}.
+
+\begin{table}[h]
+\begin{center}
+\begin{tabular}{ccccc}
+   \hline
+         Fluide                                     & $\rho\, (kg/m^3)$ & $\eta \, (mPa.s)$ & $\sigma \, (mN/m) $ & $Oh$ \\
+	\hline
+         \ding{193} Eau + Glycérol  & $1115.3$              & $4.84$                  & $69$        & $0.1$                   \\
+         \ding{194} Eau + Glycérol  & $1143$                 & $8.11$                  & $60.2$    & $0.175$                     \\
+	\hline
+\end{tabular}
+\caption{Dynamique du jet newtonien: propriétés physicochimiques des fluides utilisés.}
+\label{fluidPropertiesChap5}
+\end{center}
+\end{table}	
+
+Dans tous les cas étudiés et modélisés, le gradient de pression entre l'entrée et la sortie est constant :
+
+\begin{equation}
+\Delta p = p_{in} - p_{out} = 2 \, bars,
+\label{DP_chap5}
+\end{equation}
+
+Le nombre d'onde adimensionnel $x=2 \pi R_0 / \lambda$ est mesuré via la longueur d'onde $\lambda$ et le rayon du jet non perturbé $R_0$. Il est égal à $x=0.81$ pour le fluide \ding{193} et $x=0.89$ pour le fluide \ding{194}. Nous ferons varier $A_p$ sur une large gamme d'amplitude afin d'étudier l'évolution des dynamiques d'instabilité pour les deux fluides. Nous observerons en particulier les évolutions de la longueur de brisure $L_b$ soit la longueur entre la sortie de la buse et la brisure du jet, et la dynamique de brisure.
+
+Les longueurs de brisure expérimentales dans ce cas d'étude peuvent atteindre des valeurs allant jusqu'à $6 \, mm$. Les géométries modélisées ont donc été particulièrement longues, ce qui a rendu impossible l'utilisation de maillages réguliers aux mailles aussi petites que dans le cas monophasique ($\Delta x = 0.8 \mu m$) tout en gardant un temps de calcul raisonnable. Par conséquent, le maillage utilisé est mixte, i.e. les zones de l'écoulement présentant les gradients de fraction volumique, de vitesse et de pression les plus importants sont raffinées par rapport aux autres. Ainsi, l'intérieur du chanfrein ainsi que les zones proches des parois de la buse, de l'interface et de la brisure présentent des mailles plus fines que le reste de la géométrie.
+
+Deux paramètres sont utilisés par la méthode Level-Set pour assurer le traitement de l'interface. En premier lieu l'épaisseur de l'interface fixée à $\epsilon_{int}=2\, \mu m$, puis la vitesse de déplacement de l'interface, permettant d'assurer une bonne convection de la zone de transition. Cette dernière est déterminée suite à une étude de convergence et vaut pour notre cas $15 \, m/s$.\\
+
+Une étude de convergence en maillage a été effectuée pour cinq maillages différents et la figure \ref{Lb_convMeshComsol} présente les longueurs de brisure obtenues. Les maillages présentent trois zones de raffinement détaillées en annexe \ref{annexe_maillages}. D'un maillage à l'autre, les distributions d'éléments dans les différentes zones de raffinement évoluent de la même façon.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=0.6]{Figures/Chapitre5/LbmeshCOMSOL}
+\caption{Étude de convergence en maillage. Évolution de la longueur de brisure lorsque le nombre d'éléments dans le maillage augmente.}
+\label{Lb_convMeshComsol}
+\end{center}
+\end{figure}
+
+L'erreur relative en longueur de brisure entre les deux maillages les plus fins n'est que de $0.5 \%$. Nous considèrerons que cet écart est suffisamment faible pour affirmer que le maillage à $150,000$ éléments est convergé. Ce maillage sera donc retenu pour nos simulations numériques à venir, et ses caractéristiques sont détaillées dans l'annexe \ref{annexe_maillages}.
+
+La résolution temporelle est effectuée par un solveur PARDISO avec un pas de temps de $\Delta t_{max} = 0.035 \, \mu s$. Ce dernier a été déterminé via une étude de convergence en pas de temps pour le maillage utilisé. Le temps final est de l'ordre de $t_{f} = 400 \, \mu s$ mais peut varier suivant l'amplitude de stimulation $A_p$. Une étude de convergence sur la tolérance relative utilisée par le solveur temporel a également été effectuée afin de s'assurer que les résultats ne dépendaient pas de sa valeur.
+
+Les valeurs de la longueur de brisure obtenues numériquement sont comparées aux valeurs expérimentales sur la figure \ref{LbJetNewt} pour les deux fluides étudiés.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=0.65]{Figures/Chapitre5/Lb_F2}
+\includegraphics[scale=0.65]{Figures/Chapitre5/Lb_F3}
+\caption{Fluides \ding{193} (figure de gauche) et \ding{194} (figure de droite) : comparaison numérique/expérimental : évolution de la longueur de brisure en fonction de l'amplitude de stimulation.}
+\label{LbJetNewt}
+\end{center}
+\end{figure}
+
+Comme prédit par la théorie linéaire, la longueur suit pour les faibles modulations de tension une décroissance exponentielle. Elle finit par atteindre un minimum, visible pour le fluide \ding{194}, que l'on appelle point de rebroussement.
+
+La correspondance entre amplitude en pression et en tension a pu être déterminée en adaptant les échelles horizontales pour que les points de rebroussement correspondent. Nous relevons un facteur identique pour les deux études :
+
+\begin{equation}
+A_{p} = 14 \times A_{t}.
+\label{A_BarVolt}
+\end{equation}
+
+Les résultats numériques et expérimentaux sont proches, en particulier pour le fluide \ding{193}. Nous pouvons remarquer une légère sous-estimation des faibles longueurs de brisure par l'étude numérique pour le fluide \ding{194}, discutée par la suite.\\
+
+Comparons à présent les formes des gouttes et la dynamique de brisure des jets. La figure \ref{jetBreakUpF2} présente les résultats obtenus expérimentalement à gauche et numériquement à droite pour des amplitudes de stimulations équivalentes.
+
+\begin{figure}[h] 
+    \centering
+    \vspace{0.5cm}
+     \def\svgwidth{18cm}  
+    \import{}{Figures/Chapitre5/recap_F2.eps_tex}  
+    \caption{Dynamique de brisure pour le fluide \ding{193} : (a) $A_t = 17 \, V$ $A_p = 250 \, mbars$, (b) $A_t = 21 \, V$ $A_p = 300 \, mbars$, (c) $A_t = 36 \, V$ $A_p = 500 \, mbars$, (d) $A_t = 75 \, V$ $A_p = 1000 \, mbars$.}
+    \label{jetBreakUpF2}
+\end{figure}
+
+Nous observons sur les résultats expérimentaux l'appartition des trois dynamiques de satellites successives mises en évidence par Pimbley  \cite{pimbley1977satellite}. Pour les stimulations faibles (a) et (b), la brisure s'effectue à l'aval du filament de fluide reliant les deux gouttes, ce qui résulte en l'apparition d'un satellite lent. A l'inverse, lorsque l'amplitude est plus importante (c), la brisure s'effectue à l'amont du filament et la dynamique du satellite devient rapide. Enfin, lorsque l'amplitude augmente encore, la brisure reste en amont mais le satellite disparait. Plus le satellite est lent (respectivement rapide), plus celui-ci rejoint rapidement la goutte principale qui le succède (respectivement précède). Cette transition de dynamique est en lien direct avec le temps d'interaction du satellite représentant l'intervalle temporel entre les brisures amont et aval et introduit dans le chapitre \ref{introduction}. Plus ce temps est important, plus la quantité de mouvement transmise par la goutte au satellite est importante, ce qui résulte en un ralentissement ou une accélération de ce dernier. 
+
+Numériquement, on  observe également le passage d'un satellite lent pour (a) et (b) à un satellite rapide pour (d). La stimulation (c) met quant à elle en évidence la condition particulière de satellite infini. La brisure s'effectue alors simultanément en amont et en aval du filament, le temps d'interaction est nul et le satellite a exactement la même vitesse que les gouttes principales. La comparaison entre les résultats expérimentaux et numériques pour le fluide \ding{193} est donc satisfaisante, avec des formes de jets et des longueurs de brisure proches sur toute la plage de stimulation. On observe un léger décalage de la dynamique entre les études numérique et expérimentale. En effet, l'étude numérique semble `en retard' sur l'étude expérimentale avec un satellite infini censé être rapide en (c) et un satellite rapide censé disparaitre en (d). En outre, l'interface est particulièrement épais du fait de la grossièreté du maillage sous COMSOL Multiphysics\textsuperscript{\textregistered}, ce qui peut faire douter de la convergence des calculs en terme de discrétisation spatiale. \\
+
+Comparons à présent les résultats expérimentaux et numériques obtenus pour le fluide \ding{194} sur la figure \ref{jetBreakUpF3}.
+
+\begin{figure}[h] 
+    \vspace{0.5cm}
+    \hspace{0.26cm}
+     \def\svgwidth{16.8cm}  
+    \import{}{Figures/Chapitre5/recap_F3.eps_tex}  
+    \caption{Dynamique de brisure pour le fluide \ding{194} : (a) $A_t = 40 \, V$ $A_p = 560 \, mbars$, (b) $A_t = 69 \, V$ $A_p = 963 \, mbars$, (c) $A_t = 96 \, V$ $A_p = 1341 \, mbars$, (d) $A_t = 131 \, V$ $A_p = 1829 \, mbars$.}
+    \label{jetBreakUpF3}
+\end{figure}
+
+Expérimentalement, nous mettons en évidence les régimes de satellite lent pour les amplitudes (a) et (b) et rapide pour l'amplitude (c). L'amplitude (d) présente un retour à la condition de satellite lent. Ce phénomène appellé inversion de la brisure est fréquent à forte amplitude de stimulation \cite{kalaaji2003breakup} et s'accompagne d'une remontée de la longueur de brisure, comme on l'observe sur la figure \ref{LbJetNewt}. Sur les résultats numériques, le satellite est peu visible. En effet, la viscosité plus importante du fluide dissipe les efforts inertiels responsables de la création du satellite, réduisant la taille de ce dernier. De ce fait, le maillage utilisé n'est pas suffisamment fin pour capter sa dynamique, et on observe à peine le filament pour les amplitudes (c) et (d). On observe donc peu de différences entre les résultats obtenus pour les différentes amplitudes de stimulations testées : la dynamique du satellite est en régime lent sur toute la plage de stimulation. Nous remarquons cependant l'accélération progressive du satellite lorsque l'amplitude augmente, ce qui est attendu. Le décalage observé pour le fluide \ding{192} semble donc s'exacerber pour le fluide \ding{193} et se justifier par la non convergence en maillage des simulations effectuées. \\
+
+Comparons à présent les taux d'accroissement calculés d'une part de façon analytique via l'équation de dispersion (\ref{dispersionViscous}) et d'autre part via nos résultats numériques et expérimentaux. Pour cela, on utilise l'expression (\ref{qPente}) qui permet de calculer $q$ en fonction du coefficient directeur $\beta$ de la courbe \ref{LbJetNewt} dans le régime linéaire.
+
+\begin{equation}
+q = \frac{R_{0} \sqrt{We}}{\beta}.
+\label{qPente}
+\end{equation} 
+
+\begin{table}[h]
+\begin{center}
+\begin{tabular}{ccc}
+   \hline
+                            & Fluide \ding{193}         & Fluide \ding{194}                 \\
+   \hline
+	 $\tau_c q_{numerique}$     & $0.27$                    & $0.17$                            \\
+	 $\tau_c q_{experimental}$  & $0.27$                    & $0.19$                            \\
+	 $\tau_c q_{analytique}$    & $0.25$                    & $0.15$                            \\
+	 \hline
+\end{tabular}
+\caption{Dynamique du jet newtonien : valeurs du facteur d'accroissement $q$.}
+\label{qPenteResults}
+\end{center}
+\end{table}	
+
+De la même façon que pour les formes et longueurs de brisure, les valeurs du taux d'accroissement sont très proches pour le fluide \ding{193} avec une erreur inférieure à $8 \, \%$ entre les valeurs analytiques et mesurées. Pour le fluide \ding{194}, les disparités sont plus importantes, et les résultats analytiques sont plus proches des résultats numérique que des résultats expérimentaux.
+
+Ces écarts peuvent provenir d'une erreur sur les vitesses de jets entre études expérimentales et numériques. En effet, on a observé sur la figure \ref{vitessesExpNum} une erreur de l'ordre de $1$ à $2\%$ entre les deux études. Or cette dernière entre dans le calcul du nombre de Weber présent dans la formule (\ref{qPente}). Une erreur sur la vitesse peut également provoquer une erreur sur la valeur du nombre d'onde $x$, utilisé dans le calcul du taux d'accroissement analytique. De plus, rappelons que le maillage utilisé pour nos simulations numérique semble trop grossier pour capter avec précision la dynamique de brisure. En effet, nous avons mentionné que la taille de nos plus petites mailles est de l'ordre de $2 \, \mu m$. Or c'est également l'ordre de grandeur de la taille des satellites pour les deux encres. En général, il y a donc moins de cinq mailles de calcul dans chaque satellite, ce qui parait insuffisant.
+
+Les simulations étant coûteuses en temps de calcul dans l'état actuel (entre 4 et 5 jours suivant les cas pour des calculs parallélisés sur huit cœurs), nous avons préféré investiguer des solutions alternatives plutôt que de raffiner le maillage sous COMSOL Multiphysics\textsuperscript{\textregistered}. Cette réflexion nous a poussé vers l'utilisation du logiciel Gerris, qui permet de réduire de façon significative le temps de calcul via l'utilisation d'un raffinement automatique du maillage.
+
+\subsection{Utilisation de Gerris}
+
+Comme nous l'avons développé dans le chapitre \ref{introduction}, le logiciel Gerris permet la résolution de problèmes diphasique avec un maillage adaptatif dynamique. Cette capacité lui permet d'une part de raffiner le maillage dans les zones d'intérêt, typiquement l'interface dans notre cas de figure, et de déraffiner le maillage dans les zones où l'écoulement n'a pas d'influence sur la dynamique du jet pour ainsi gagner en temps de calcul. Le paramètre permettant alors de contrôler la taille du maillage est le taux de raffinement $\tau_{ref}$ qui représente le nombre de subdivisions à effectuer sur un bloc initial en fonction d'un critère donné. La description des maillages utilisés par Gerris est donnée en annexe \ref{annexe_maillages}.
+
+Des études préliminaires ont été effectuées en ce qui concerne le cas de la brisure d'un cylindre de fluide statique. Les performances du logiciel Gerris sont comparées à celles du logiciel OpenFoam\textsuperscript{\textregistered} pour différents maillages. Cette étude est détaillée dans l'annexe \ref{annexe_pinch}.
+
+Pour le cas du jet, le maillage utilisé par Gerris a fait l'objet d'une étude de convergence en deux étapes. En effet, nous avons observé que la nature des résultats ne dépendait pas seulement de la taille des mailles au niveau de l'interface mais également de la taille des mailles dans le jet et au passage à travers la buse. On notera $\tau_{ref}(I)$ et $\tau_{ref}(J)$ respectivement les taux de raffinement à l'interface et dans le jet. L'influence de la taille des mailles dans le fluide a été investiguée en premier lieu en préservant un taux de raffinement au niveau de l'interface $\tau_{ref} (I)=9$ (voir figure \ref{meshConvergence_gerris}.(a)). Dans un second temps, le taux de raffinement dans le jet a été gardé constant et nous avons fait varier le taux de raffinement à l'interface. La figure \ref{meshConvergence_gerris}.(b) présente les résultats ainsi obtenus pour $\tau_{ref}(J)=6$.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[height=5cm]{Figures/Chapitre5/Lb_I9}
+\includegraphics[height=5cm]{Figures/Chapitre5/Lb_F6}
+\end{center} 
+\hspace{4.6cm} (a) \hspace{6cm} (b)
+\caption{Evolution de la longueur de brisure en fonction des taux de raffinement à l'interface et dans le jet. (a) $\tau_{ref} (I) = 9$ ; (b) $\tau_{ref} (J) = 6$}
+\label{meshConvergence_gerris}
+\end{figure}
+
+Pour $\tau_{ref}(I)=9$, l'erreur relative entre les deux taux de raffinement dans le jet les plus importants est de $1.6 \, \%$. Pour $\tau_{ref}(J)=6$ et entre les maillages les plus fins à l'interface, elle est de $3.6 \, \%$. Nous considérons que ces erreurs sont suffisamment faible pour assurer la convergence en maillage souhaitée. En définitive, la valeur des taux de raffinement retenus pour nos études sont de $\tau_{ref}(J)=6$ et $\tau_{ref}(I)=9$.
+
+Pour le maillage retenu, une étude de convergence en pas de temps a été effectué au moyen du nombre de Courant : 
+
+\begin{equation}
+  Co=\frac{v \Delta t}{\delta x},
+  \label{Co}
+\end{equation}
+avec $v$ et $\Delta r$ respectivement le module de vitesse et la résolution spatiale dans la direction radiale. Nous avons ainsi observé que les résultats ne dépendaient plus de du nombre de courant pour $Co < 0.4$.\\
+
+Les simulations ont été effectuées pour le fluide \ding{193} et pour quatre amplitudes de stimulation. Le tableau \ref{comparGerrisCOMSOL} résume les tailles des mailles au niveau de l'interface $\Delta r$ ainsi que les temps de calcul $t_{calc}$ pour les simulations effectuées sous COMSOL Multiphysics\textsuperscript{\textregistered} d'une part et sous Gerris d'autre part. Nous observons que Gerris permet de diviser le temps de calcul par un facteur $9$ tout en améliorant la précision par un facteur $4$, ce qui représente un intérêt considérable.
+
+\begin{table}[h]
+\begin{center}
+\begin{tabular}{ccc}
+   \hline
+   Logiciel  & $\Delta r (\mu m)$& $t_{calc}(h)$  \\
+   \hline
+   COMSOL  & $2$   & $90$    \\
+   Gerris & $0.49$  & $10$    \\
+	 \hline  
+\end{tabular}
+\caption{Tableau comparatif des résultats des simulations effectuées pour la brisure de jets sous COMSOL Multiphysics\textsuperscript{\textregistered} et sous Gerris.}
+\label{comparGerrisCOMSOL}
+\end{center}
+\end{table}	
+
+\begin{figure}[p] 
+    \vspace{13.5cm}
+    \centering
+     \def\svgwidth{15cm}  
+    \import{}{Figures/Chapitre5/gerris_exp.eps_tex}  
+    \caption{Dynamique de brisure pour le fluide \ding{194} sous Gerris comparées aux mesures expérimentales: (a) $A_t = 21 \, V$ $A_p = 400 \, mbars$, (b) $A_t = 24 \, V$ $A_p = 500 \, mbars$, (c) $A_t = 27 \, V$ $A_p = 700 \, mbars$, (d) $A_t = 36 \, V$ $A_p = 1000 \, mbars$.}
+    \label{jetBreakUpGerris}
+\end{figure}
+
+La figure \ref{jetBreakUpGerris} présente les résultats obtenus au niveau de la brisure pour les quatre valeurs de la tension de stimulation testées. Les jets obtenus expérimentalement et donnant les mêmes longueurs de brisure sont utilisés comme éléments de comparaison.
+
+Nous observons en premier lieu que la résolution de la goutte et en particulier du satellite est bien meilleure sous Gerris que sous COMSOL Multiphysics\textsuperscript{\textregistered}. En effet, ce dernier a un coutour bien mieux déifni en raison de la résolution du maillage et semble avoir une taille proche du satellite observé expérimentalement. De plus, nous pouvons souligner l'excellente correspondance entre les dynamiques satellitaires observées numériquement et expérimentalement à longueur de brisure égale. En effet, dans les deux cas, le satellite passe d'un régime lent à rapide. Il ne semble présenter aucun décalage, même sur plusieurs longueurs d'onde comme on peut le voir pour la modulation de tension la plus importante. Gerris se présente donc comme un outil rapide permettant de modéliser avec précision la dynamique de brisure de fluides newtoniens dans les conditions CIJ. Malheureusement, ce logiciel ne permet pas de simuler des dynamiques de fluides non newtonien. C'est pourquoi nous utiliserons également un dernier logiciel, OpenFoam\textsuperscript{\textregistered}.
+
+\section{Influence du nombre de Bond sur la brisure des jets}
+\label{sect6}
+
+La dynamique de brisure des jets newtoniens soumis à l'instabilité de Rayleigh-Plateau est un sujet largement adressé dans la littérature depuis plus d'un siècle. Néanmoins, peu d'études ont été répertoriées en ce qui concerne l'influence des forces de volume telle que la gravité sur cette dynamique \cite{cheong2004capillary,amini2013effect}. 
+
+En conséquence, une étude numérique est effectuées sur le sujet au moyen du logiciel Gerris. Ce logiciel est retenu pour sa rapidité de calcul ainsi que pour la qualité du traitement de l'interface qu'il propose. Ce travail a donné lieu à une publication dans un journal scientifique présentée en fin de chapitre. Cette dernière présente dans un premier temps la variation de volume observée entre les gouttes principales et satellites lorsque le nombre de Bond augmente. Par la suite, une description de l'évolution de la longueur d'onde et des morphologies de brisure lorsque les forces de volumes deviennent non négligeables devant les tensions superficielles est donnée.
+
+\section{Conclusions}
+
+En premier lieu, nous avons observé dans ce chapitre les caractéristiques principales de l'écoulement précédent l'éjection de fluide. Des simulations numériques effectuées sous COMSOL Multiphysics\textsuperscript{\textregistered} nous ont permis de lever certaines inconnues du problème comme la condition d'adhérence à la paroi de la buse. Nous avons également pu souligner l'incertitude sur la valeur de la vitesse réelle du jet du fait de l'absence de méthode de mesure expérimentale proche de la buse. 
+
+Dans un second temps, cette étude nous a permis de comparer les performances de nos outils numériques en ce qui concerne le phénomène de brisure capillaire. Les logiciels utilisés nous permettent d'observer le phénomène d'instabilité de Rayleigh avec une précision satisfaisante. Cependant, nous avons pu remarquer que Gerris se distingue de COMSOL Multiphysics\textsuperscript{\textregistered} par sa précision et sa rapidité ainsi que par la qualité du traitement de l'interface qu'il propose. Ce dernier reste un outil facile d'utilisation, idéal pour prendre en main le sujet et comprendre les phénomènes dynamiques en jeu dans nos systèmes. OpenFoam\textsuperscript{\textregistered}, quand à lui, sera principalement utilisé dans les chapitres \ref{caracEncres} et \ref{inksDynamics} en raison de la quantité de modèles de comportement non newtoniens qu'il propose.
+
+Enfin, une étude effectuée sous Gerris et concernant l'influence de la gravité sur l'instabilité de Rayleigh est proposée et a fait l'objet d'une publication présentée en fin de chapitre. \\
+
+Dans le chapitre suivant, nous étendons notre étude au cas d'encres réelles. Une caractérisation des propriétés physicochimique de nos fluides sera donc effectuée et nous permettra de choisir des modèles de comportement adaptés à chacune de nos encres. Dans le chapitre \ref{inksDynamics}, la dynamique de brisure de ces encres sera étudiée expérimentalement et numériquement.
+
+\bibliographystyle{unsrt} %Style of Bibliography: plain / apalike / amsalpha / ...
+\bibliography{biblio}
+
+\includepdf[pages=-]{publiBond.pdf} 

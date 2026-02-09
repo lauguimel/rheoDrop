@@ -1,0 +1,47 @@
+\documentclass[a4paper,10pt]{book}
+
+\usepackage[francais]{babel}
+\usepackage[utf8]{inputenc} 
+\usepackage[T1]{fontenc}             
+\usepackage{lmodern}
+\usepackage{geometry}
+%%%% debut macro %%%%
+\newenvironment{changemargin}[2]{\begin{list}{}{%
+\setlength{\topsep}{0pt}%
+\setlength{\leftmargin}{0pt}%
+\setlength{\rightmargin}{0pt}%
+\setlength{\listparindent}{\parindent}%
+\setlength{\itemindent}{\parindent}%
+\setlength{\parsep}{0pt plus 1pt}%
+\addtolength{\leftmargin}{#1}%
+\addtolength{\rightmargin}{#2}%
+}\item }{\end{list}}
+%%%% fin macro %%%%
+\geometry{vmargin=2.1cm}
+%\renewcommand{\baselinestretch}{2}
+\begin{document}
+
+\pagestyle{empty}\parindent=0pt
+\begin{changemargin}{7cm}{-0.5cm}
+   \textbf{TITRE : Études numérique et expérimentale \\ de l'instabilité de Rayleigh-Plateau : \\ Application aux jets d'encre}\\
+   \textbf{RÉSUMÉ :}\\
+L'instabilité de Rayleigh-Plateau est utilisée dans les dispositifs d'impression à jet continu (CIJ) afin de piloter la dynamique de brisure des jets d'encre. Son étude dans ce cas de figure s'inscrit dans un cadre pluridisciplinaire relevant de la mécanique des fluides, de  la rhéologie, ou encore de la physique des polymères. Le travail effectué se focalise sur l'influence des propriétés du fluide ainsi que de la géométrie de la buse d'impression sur cette dynamique. Ainsi, la caractérisation expérimentale des propriétés physicochimiques et rhéométriques des encres fait l'objet d'une attention particulière. La dynamique de brisure est ensuite modélisée à l'aide de différents logiciels de simulation numérique puis comparée aux expériences effectuées par ailleurs. Ces simulations prennent en compte lorsque c'est le cas les comportements non newtoniens des encres étudiées telles que leur propriétés rhéofluidifiantes ou viscoélastiques. Un lien étroit entre la dynamique de brisure et la forme du profil de vitesse en sortie de la buse est mis en évidence. Ce lien semble constituer une piste d'investigation particulièrement intéressante dans le cadre de la prédiction des dynamiques de jets obtenues par les dispositifs d'impression industriels.
+   
+   \hrulefill \\%trace un trait horizontal 
+   \textbf{TITLE : Numerical and experimental studies of Rayleigh-Plateau instability : \\ Applications to inkjet printing}\\
+   \textbf{ABSTRACT :}\\
+   Rayleigh-Plateau instability is used in continuous ink jet (CIJ) printers in order to drive ink jets breakup. Studies of such mechanisms are based on pluri-disciplinary concepts dealing with fluid mechanics, rheology and polymer sciences. The present work focuses on fluid properties and nozzles designs influences onto breakup dynamics. In this context, the experimental characterization of ink physical and rheological properties are of particular interest. Thereafter, jet dynamics computations are performed using several software and compared with experiences. Potential non Newtonian behaviours such as shear-thinning or viscoelasticity are modelled by computations. A close link between breakup dynamics and velocity profile at the nozzle exit is highlighted. This link is believed to bring crucial information for the prediction of jet dynamics observed in industrial printers.
+   
+\hrulefill \\
+\textbf{SPÉCIALITÉS :} Mécanique des fluides, Energétique, Procédés
+
+\hrulefill \\
+\textbf{MOTS CLÉS :} Jet, encre, brisure, buse, instabilité capillaire, rhéologie
+
+\hrulefill \\
+Laboratoire Rhéologie et Procédés\\
+363, rue de la Chimie \\
+Domaine Universitaire, 38610 Gières
+\end{changemargin}
+
+\end{document}

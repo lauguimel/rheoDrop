@@ -1,0 +1,66 @@
+# macOS
+.DS_Store
+
+# Editor / tooling
+.vscode/
+.idea/
+.claude/
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Backup / temp files
+*~
+*.swp
+*.swo
+*.tmp
+*.pdf.pdf
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.log
+*.nlg
+*.nlo
+*.nls
+*.out
+*.ptc
+*.sta
+*.toc
+*.synctex.gz
+*.synctex(busy)
+*.nav
+*.snm
+*.vrb
+*.lof
+*.lot
+*.lol
+*.xdv
+*.bcf
+*.run.xml
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.ist
+*.xdy
+
+# Common LaTeX output dirs
+_build/
+build/
+out/
+latex.out/
+
+# latexmk/epstopdf generated conversion files
+*-eps-converted-to.pdf
