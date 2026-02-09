@@ -62,5 +62,8 @@ build/
 out/
 latex.out/
 
+# Exclusions projet
+book/Manuscrit Maxime/
+
 # latexmk/epstopdf generated conversion files
 *-eps-converted-to.pdf
